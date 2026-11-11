@@ -10,18 +10,32 @@ return {
   dependencies = { "nvim-treesitter/nvim-treesitter" },
   keys = {
     {
-      "<leader>j",
+      "<leader>js",
       function()
-        require("treesj").toggle()
+        require("treesj").split()
       end,
-      desc = "Toggle Split/Join (TreeSJ)",
+      desc = "Split (TreeSJ)",
     },
     {
-      "<leader>J",
+      "<leader>jj",
       function()
-        require("treesj").toggle({ split = { recursive = true } })
+        require("treesj").join()
       end,
-      desc = "Toggle Recursive (TreeSJ)",
+      desc = "Join (TreeSJ)",
+    },
+    {
+      "<leader>jS",
+      function()
+        require("treesj").split({ split = { recursive = true } })
+      end,
+      desc = "Split Recursive (TreeSJ)",
+    },
+    {
+      "<leader>jJ",
+      function()
+        require("treesj").join({ join = { recursive = true } })
+      end,
+      desc = "Join Recursive (TreeSJ)",
     },
   },
   opts = {
