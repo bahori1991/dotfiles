@@ -17,7 +17,7 @@ vim.keymap.set({ "n", "i", "v" }, "<Right>", "<Nop>", { noremap = true, silent =
 vim.keymap.set("n", "G", "Gzt", { noremap = true, silent = true })
 
 -- Redraw Neovim window
-vim.keymap.set("n", "<leader>l", "<cmd>nohlsearch<bar>redraw!<cr>", {
+vim.keymap.set("n", "<leader>nl", "<cmd>nohlsearch<bar>redraw!<cr>", {
   desc = "Redraw / clear search highlight",
 })
 
