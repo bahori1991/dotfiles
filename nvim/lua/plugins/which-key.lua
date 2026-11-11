@@ -31,9 +31,12 @@ return {
       },
     },
     spec = {
-      { "<leader>c", group = "Code" },
+      { "<leader>c", group = "Code Actions" },
       { "<leader>d", group = "Diagnostics" },
       { "<leader>f", group = "Telescope" },
+      { "<leader>j", group = "Code Split/Join" },
+      { "<leader>m", group = "Markdown" },
+      { "<leader>n", group = "Dismiss" },
     },
   },
   keys = {
