@@ -10,6 +10,11 @@ return {
     "nvim-tree/nvim-web-devicons",
   },
   opts = {
+    log = {
+      enable = true,
+      truncate = true,
+      types = { watcher = true },
+    },
     update_focused_file = {
       enable = true,
       update_cwd = true,
@@ -69,6 +74,9 @@ return {
         "^\\.cursor$",
         "^\\.cursor/",
       },
+    },
+    filesystem_watchers = {
+      ignore_dirs = { "/node_modules", "/\\.git$", "/bin$", "/obj$", "/graphify-out$" },
     },
     disable_netrw = true,
     hijack_netrw = true,
