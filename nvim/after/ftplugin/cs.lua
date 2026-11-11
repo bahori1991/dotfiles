@@ -6,7 +6,8 @@
 vim.keymap.set("i", "<CR>", function()
   local row, col = unpack(vim.api.nvim_win_get_cursor(0))
   local line = vim.api.nvim_get_current_line()
-  if line:sub(col, col) ~= "{" or line:sub(col + 1, col + 1) ~= "}" then
+  local head = line:sub(1, col - 1):gsub("%s+$", "")
+  if line:sub(col, col) ~= "{" or line:sub(col + 1, col + 1) ~= "}" or head == "" then
     local global = vim.iter(vim.api.nvim_get_keymap("i")):find(function(m)
       return m.lhs == "<CR>"
     end)
@@ -15,7 +16,6 @@ vim.keymap.set("i", "<CR>", function()
     return
   end
   local indent = line:match("^%s*")
-  local head = line:sub(1, col - 1):gsub("%s+$", "")
   local unit = string.rep(" ", vim.fn.shiftwidth())
   vim.api.nvim_buf_set_lines(0, row - 1, row, false, {
     head,
