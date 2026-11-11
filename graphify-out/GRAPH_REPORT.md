@@ -1,17 +1,17 @@
-# Graph Report - dotfiles  (2026-11-06)
+# Graph Report - dotfiles  (2026-11-11)
 
 ## Corpus Check
-- 76 files · ~13,665 words
+- 77 files · ~13,774 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 16 file(s) not represented in the graph (top: (none) 6, .toml 4, .conf 3)
 
 ## Summary
-- 287 nodes · 285 edges · 54 communities (17 shown, 37 thin omitted)
+- 285 nodes · 279 edges · 55 communities (16 shown, 39 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 5 edges (avg confidence: 0.61)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c96ec92a`
+- Built from commit: `575fe0a0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -27,7 +27,7 @@
 - Lazygit Commit Display
 - Focus Dimming
 - Lualine Theme
-- Dev Session Kill Script
+- nvim-dev-session-kill.sh
 - Lazygit Git Settings
 - Bashrc Setup
 - Claude and sqlmux Docs
@@ -63,7 +63,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (54 total, 37 thin omitted)
+## Communities (55 total, 39 thin omitted)
 
 ### Community 0 - "Lazygit Config"
 Cohesion: 0.08
@@ -105,10 +105,6 @@ Nodes (11): show, gui, border, commitLength, mouseEvents, nerdFontVersion, showC
 Cohesion: 0.40
 Nodes (10): apply_focus_state(), is_csharp_explorer_win(), is_nvim_tree_win(), set_all_winhighlights(), set_pane_hl(), set_tree_hl(), set_winhighlight(), sync_tree_buf() (+2 more)
 
-### Community 12 - "Dev Session Kill Script"
-Cohesion: 0.39
-Nodes (6): collect_dead_pids(), pane_alive(), pid_alive_in_container(), read_swap_pid(), remove_swaps_matching_pids(), nvim-dev-session-kill.sh script
-
 ### Community 13 - "Lazygit Git Settings"
 Cohesion: 0.29
 Nodes (7): git, autoFetch, log, mainBranches, parseEmoji, order, showGraph
@@ -139,8 +135,8 @@ Nodes (3): M.single_to_double_quoted(), single_to_double_quoted(), transform_ite
 
 ## Knowledge Gaps
 - **26 isolated node(s):** `PODMAN_COMPOSE_PROVIDER`, `WIN_USER`, `WSL_USER`, `BUILDKIT_PROGRESS`, `EDITOR` (+21 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 181 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 183 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **39 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -154,7 +150,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `theme` connect `Git Branch Naming` to `Lazygit Commit Display`?**
   _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Should `Clipboard Integration` be split into smaller, more focused modules?**
-  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
 - **Should `Lazydocker Config` be split into smaller, more focused modules?**
   _Cohesion score 0.125 - nodes in this community are weakly interconnected._
 
