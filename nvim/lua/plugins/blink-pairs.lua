@@ -25,7 +25,7 @@ return {
     highlights = {
       enabled = true,
       cmdline = true,
-      groups = { "BlinkPairs" },
+      groups = { "BlinkPairsYellow", "BlinkPairsPink", "BlinkPairsBlue" },
       unmatched_group = "BlinkPairsUnmatched",
       matchparen = {
         enabled = true,

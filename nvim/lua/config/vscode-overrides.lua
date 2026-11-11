@@ -50,6 +50,9 @@ function M.build_group_overrides(c)
       fg = c.vscPopupFront,
       bg = c.vscPopupHighlightBlue,
     },
+    BlinkPairsYellow = { fg = "#ffd700" },
+    BlinkPairsPink = { fg = "#da70d6" },
+    BlinkPairsBlue = { fg = "#179fff" },
     BlinkPairsUnmatched = { fg = c.vscRed, bold = true },
     BlinkPairsMatchParen = { fg = c.vscOrange, bold = true },
 
