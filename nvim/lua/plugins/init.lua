@@ -26,5 +26,6 @@ return {
   { import = "plugins.nvim-lint" },
   { import = "plugins.rest-nvim" },
   { import = "plugins.virt-column" },
+  { import = "plugins.markdown" },
   { import = "plugins.mdkite" },
 }
