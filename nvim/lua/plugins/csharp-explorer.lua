@@ -14,16 +14,28 @@ return {
   },
   cond = env.dotnet_lsp_available,
   cmd = "CSharpExplorer",
-  opts = {
-    enabled = true,
-    ui = {
-      width = 40,
-      sync_nvim_tree_width = true,
-    },
-    filter = {
-      gitignored = true,
-    },
-  },
+  opts = function()
+    local devicons = require("nvim-web-devicons")
+    local function icon(name)
+      return (devicons.get_icon(name) or "") .. " "
+    end
+    return {
+      enabled = true,
+      icons = {
+        cs_file = icon("file.cs"),
+        appsettings = icon("appsettings.json"),
+        dockerfile = icon("Dockerfile"),
+        http_file = icon("file.http"),
+      },
+      ui = {
+        width = 40,
+        sync_nvim_tree_width = true,
+      },
+      filter = {
+        gitignored = true,
+      },
+    }
+  end,
   config = function(_, opts)
     local explorer = require("csharp-explorer")
     explorer.setup(opts)
