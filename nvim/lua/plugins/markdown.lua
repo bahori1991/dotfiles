@@ -7,5 +7,10 @@
 return {
   "tadmccorkle/markdown.nvim",
   ft = "markdown",
-  opts = {},
+  opts = {
+    mappings = {
+      inline_surround_delete = "<leader>mD",
+      inline_surround_change = "<leader>mC",
+    },
+  },
 }
