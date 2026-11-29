@@ -1,30 +1,29 @@
-# Graph Report - dotfiles  (2026-11-11)
+# Graph Report - dotfiles  (2026-11-29)
 
 ## Corpus Check
-- 77 files · ~13,774 words
+- 87 files · ~14,656 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 16 file(s) not represented in the graph (top: (none) 6, .toml 4, .conf 3)
 
 ## Summary
-- 285 nodes · 279 edges · 55 communities (16 shown, 39 thin omitted)
+- 316 nodes · 302 edges · 62 communities (16 shown, 46 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 5 edges (avg confidence: 0.61)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `575fe0a0`
+- Built from commit: `9b461113`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - Lazygit Config
-- Blink CMP Transforms
 - Explorer Panel
 - Lazydocker Config
 - Bash Environment
 - Git Branch Naming
 - Lint and Semicolon Fixes
 - Bash Prompt
-- Lazygit Commit Display
+- VSCode-neovim 導入手順
 - Focus Dimming
 - Lualine Theme
 - nvim-dev-session-kill.sh
@@ -43,19 +42,22 @@
 - Symlink Script
 - Tmux Split Script
 - Zenhan IME Script
+- lazygit-launch.sh
 - blink-cmp-transform.lua
+- lsp-env.lua
+- sqlmux-launch.sh
 
 ## God Nodes (most connected - your core abstractions)
 1. `gui` - 11 edges
 2. `gui` - 11 edges
-3. `theme` - 10 edges
-4. `universal` - 9 edges
-5. `sync_winhighlights()` - 7 edges
-6. `customCommands` - 6 edges
-7. `apply_focus_state()` - 5 edges
-8. `commits` - 5 edges
-9. `git` - 5 edges
-10. `theme` - 5 edges
+3. `VSCode-neovim 導入手順` - 11 edges
+4. `theme` - 10 edges
+5. `universal` - 9 edges
+6. `sync_winhighlights()` - 7 edges
+7. `customCommands` - 6 edges
+8. `apply_focus_state()` - 5 edges
+9. `commits` - 5 edges
+10. `git` - 5 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -63,15 +65,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (55 total, 39 thin omitted)
+## Communities (62 total, 46 thin omitted)
 
 ### Community 0 - "Lazygit Config"
 Cohesion: 0.08
 Nodes (25): cherryPickCopy, pasteCommits, renameCommit, squashDown, customCommands, command, context, description (+17 more)
-
-### Community 2 - "Blink CMP Transforms"
-Cohesion: 0.23
-Nodes (8): glob_has_markers(), has_marker_under_container_workspace(), M.has_solution_root(), M.dotnet_lsp_available(), M.has_dotnet(), M.has_node(), M.in_container(), M.typescript_lsp_available()
 
 ### Community 3 - "Explorer Panel"
 Cohesion: 0.19
@@ -86,8 +84,8 @@ Cohesion: 0.14
 Nodes (13): BUILDKIT_PROGRESS, EDITOR, GIT_CONFIG_GLOBAL, LANG, LC_ALL, LESSHISTFILE, .bash_env.sh script, SQL_EDITOR (+5 more)
 
 ### Community 6 - "Git Branch Naming"
-Cohesion: 0.14
-Nodes (14): bahori, feature/*, fix/*, main, theme, activeBorderColor, authorColors, branchColors (+6 more)
+Cohesion: 0.08
+Nodes (25): bahori, feature/*, fix/*, main, show, gui, border, commitLength (+17 more)
 
 ### Community 7 - "Lint and Semicolon Fixes"
 Cohesion: 0.16
@@ -97,9 +95,9 @@ Nodes (3): has_vite_plus(), M.resolve_ox_tool(), vite_plus_bin()
 Cohesion: 0.15
 Nodes (5): .bash_prompt script, GIT_PS1_SHOWDIRTYSTATE, GIT_PS1_SHOWSTASHSTATE, GIT_PS1_SHOWUNTRACKEDFILES, GIT_PS1_SHOWUPSTREAM
 
-### Community 9 - "Lazygit Commit Display"
-Cohesion: 0.18
-Nodes (11): show, gui, border, commitLength, mouseEvents, nerdFontVersion, showCommandLog, showDivergenceFromBaseBranch (+3 more)
+### Community 9 - "VSCode-neovim 導入手順"
+Cohesion: 0.17
+Nodes (11): 1. Neovim のバージョン確認, 2. 拡張機能のインストール, 3. settings.json の設定（任意）, 4. 設定ファイルの分岐（VSCode 内だけ設定を変える）, 5. VSCode 内で無効にするプラグイン, 6. VSCode のコマンドを Neovim から呼ぶ, 7. 非推奨の API, 8. 動作確認 (+3 more)
 
 ### Community 10 - "Focus Dimming"
 Cohesion: 0.40
@@ -125,9 +123,13 @@ Nodes (3): .bash_user.sh script, WIN_USER, WSL_USER
 Cohesion: 0.50
 Nodes (4): graphify trigger rule, Programming Assistance Policy, Safety and Operations Rules, Working Policy (CLAUDE.md)
 
-### Community 52 - "blink-cmp-transform.lua"
-Cohesion: 0.47
+### Community 59 - "blink-cmp-transform.lua"
+Cohesion: 0.22
 Nodes (3): M.single_to_double_quoted(), single_to_double_quoted(), transform_item()
+
+### Community 60 - "lsp-env.lua"
+Cohesion: 0.23
+Nodes (8): glob_has_markers(), has_marker_under_container_workspace(), M.has_solution_root(), M.dotnet_lsp_available(), M.has_dotnet(), M.has_node(), M.in_container(), M.typescript_lsp_available()
 
 ## Ambiguous Edges - Review These
 - `graphify trigger rule` → `Working Policy (CLAUDE.md)`  [AMBIGUOUS]
@@ -135,24 +137,24 @@ Nodes (3): M.single_to_double_quoted(), single_to_double_quoted(), transform_ite
 
 ## Knowledge Gaps
 - **26 isolated node(s):** `PODMAN_COMPOSE_PROVIDER`, `WIN_USER`, `WSL_USER`, `BUILDKIT_PROGRESS`, `EDITOR` (+21 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 183 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **39 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 207 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **46 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `gui` connect `Lazygit Commit Display` to `Lazygit Config`, `Git Branch Naming`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+- **Why does `gui` connect `Git Branch Naming` to `Lazygit Config`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **What connects `PODMAN_COMPOSE_PROVIDER`, `WIN_USER`, `WSL_USER` to the rest of the system?**
   _26 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Lazygit Config` be split into smaller, more focused modules?**
   _Cohesion score 0.07692307692307693 - nodes in this community are weakly interconnected._
-- **Why does `theme` connect `Git Branch Naming` to `Lazygit Commit Display`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Should `Clipboard Integration` be split into smaller, more focused modules?**
-  _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1 - nodes in this community are weakly interconnected._
 - **Should `Lazydocker Config` be split into smaller, more focused modules?**
   _Cohesion score 0.125 - nodes in this community are weakly interconnected._
+- **Should `Bash Environment` be split into smaller, more focused modules?**
+  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
