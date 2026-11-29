@@ -4,6 +4,9 @@
 -- LINKS: https://github.com/stevearc/oil.nvim
 -- =====================================================================================================
 
+local show_build_dirs = false
+local build_dirs = { bin = true, obj = true }
+
 return {
   "stevearc/oil.nvim",
   lazy = false,
@@ -14,6 +17,9 @@ return {
     default_file_explorer = false,
     view_options = {
       show_hidden = true,
+      is_always_hidden = function(name)
+        return not show_build_dirs and build_dirs[name] == true
+      end,
     },
     use_default_keymaps = false,
     keymaps = {
@@ -23,6 +29,14 @@ return {
       ["<C-p>"] = "actions.preview",
       ["<C-c>"] = { "actions.close", mode = "n" },
       ["g."] = { "actions.toggle_hidden", mode = "n" },
+      ["gb"] = {
+        mode = "n",
+        function()
+          show_build_dirs = not show_build_dirs
+          require("oil.actions").refresh.callback()
+        end,
+        desc = "Toggle bin/obj",
+      },
       ["g?"] = { "actions.show_help", mode = "n" },
     },
   },
