@@ -93,7 +93,7 @@ return {
           position = { row = 2, col = 0 },
           size = {
             max_width = 80,
-            max_height = 15,
+            max_height = 10,
             height = "auto",
           },
           border = {
