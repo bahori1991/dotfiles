@@ -15,6 +15,7 @@ return {
   { import = "plugins.nvim-tree" },
   { import = "plugins.csharp-explorer" },
   { import = "plugins.nvim-treesitter" },
+  { import = "plugins.nvim-ts-autotag" },
   { import = "plugins.treesj" },
   { import = "plugins.vim-doge" },
   { import = "plugins.dropbar" },
