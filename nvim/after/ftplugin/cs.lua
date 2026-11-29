@@ -6,8 +6,9 @@
 vim.keymap.set("i", "<CR>", function()
   local row, col = unpack(vim.api.nvim_win_get_cursor(0))
   local line = vim.api.nvim_get_current_line()
-  local head = line:sub(1, col - 1):gsub("%s+$", "")
-  if line:sub(col, col) ~= "{" or line:sub(col + 1, col + 1) ~= "}" or head == "" then
+  local head = (line:sub(1, col):match("^(.-)%{%s*$") or ""):gsub("%s+$", "")
+  local rest = line:sub(col + 1):match("^%s*%}(.*)$")
+  if head == "" or rest == nil then
     local global = vim.iter(vim.api.nvim_get_keymap("i")):find(function(m)
       return m.lhs == "<CR>"
     end)
@@ -21,7 +22,7 @@ vim.keymap.set("i", "<CR>", function()
     head,
     indent .. "{",
     indent .. unit,
-    indent .. "}" .. line:sub(col + 2),
+    indent .. "}" .. rest,
   })
   vim.api.nvim_win_set_cursor(0, { row + 2, #indent + #unit })
 end, { buffer = true, desc = "C#: Allman brace on <CR>" })
