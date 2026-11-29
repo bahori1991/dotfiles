@@ -31,6 +31,12 @@ return {
           cterm_color = "45",
           name = "Tsx",
         },
+        cs = {
+          icon = "󰌛",
+          color = "#89ddff",
+          cterm_color = "117",
+          name = "Cs",
+        },
       },
       override_by_filename = {
         ["package.json"] = node_js,
