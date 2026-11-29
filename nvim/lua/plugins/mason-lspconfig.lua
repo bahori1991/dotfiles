@@ -24,8 +24,11 @@ return {
     automatic_enable = {
       exclude = (function()
         local exclude = { "oxlint" }
+        if not env.has_node() then
+          vim.list_extend(exclude, { "tailwindcss" })
+        end
         if not env.typescript_lsp_available() then
-          vim.list_extend(exclude, { "tailwindcss", "vtsls" })
+          vim.list_extend(exclude, { "vtsls" })
         end
         return exclude
       end)(),

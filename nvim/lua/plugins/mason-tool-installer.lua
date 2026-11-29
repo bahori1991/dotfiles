@@ -19,7 +19,7 @@ return {
       {
         "tailwindcss-language-server",
         condition = function()
-          return env.typescript_lsp_available()
+          return env.has_node()
         end,
       },
       {
