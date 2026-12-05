@@ -1,6 +1,6 @@
 -- =====================================================================================================
 -- TITLE: csharp-semicolon.lua
--- ABOUT: Insert missnig semicolons (CS1002) in C# files on save via LSP code actions
+-- ABOUT: Insert missing semicolons (CS1002) in C# files on save via LSP code actions
 -- =====================================================================================================
 
 local M = {}

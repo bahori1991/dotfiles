@@ -7,12 +7,10 @@
 local env = require("config.lsp-env")
 local oxc = require("config.viteplus-oxc")
 
-local function lint_error_count(bufnr, opts)
-  opts = opts or {}
-  local only_source = opts.source
+local function lint_error_count(bufnr)
   local n = 0
   for _, d in ipairs(vim.diagnostic.get(bufnr, { severity = vim.diagnostic.severity.ERROR })) do
-    if (not only_source or d.source == only_source) and tostring(d.code) ~= "CS1002" then
+    if tostring(d.code) ~= "CS1002" then
       n = n + 1
     end
   end
@@ -61,7 +59,7 @@ return {
       local formatter_names = vim.tbl_map(function(f)
         return f.name
       end, formatters)
-      local opts = { timeout_ms = 2000, lsp_format = false }
+      local opts = { timeout_ms = 2000 }
       local callback = function(err, did_edit)
         if err then
           conform_notify(err.message or "Format failed", vim.log.levels.ERROR)

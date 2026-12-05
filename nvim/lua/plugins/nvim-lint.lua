@@ -26,7 +26,8 @@ return {
       typescript = { "oxlint" },
       typescriptreact = { "oxlint" },
     }
-    vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
+    vim.api.nvim_create_autocmd("BufWritePost", {
+      group = vim.api.nvim_create_augroup("NvimLintOxlint", { clear = true }),
       callback = function(args)
         local bufnr = args.buf
         local root, bin = viteplus_oxlint(bufnr)

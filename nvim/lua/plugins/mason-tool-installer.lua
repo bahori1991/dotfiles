@@ -37,7 +37,7 @@ return {
     },
     run_on_start = true,
     start_delay = 1000,
-    debounce_hours = 0,
+    debounce_hours = 24,
     integrations = {
       ["mason-lspconfig"] = true,
       ["mason-null-ls"] = false,

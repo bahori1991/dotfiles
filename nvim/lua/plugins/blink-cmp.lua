@@ -9,7 +9,6 @@ local blink_cmp_transform = require("config.blink-cmp-transform")
 return {
   "saghen/blink.cmp",
   version = "1.*",
-  event = { "InsertEnter", "CmdLineEnter" },
   opts = {
     keymap = {
       preset = "super-tab",

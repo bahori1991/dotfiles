@@ -13,10 +13,7 @@ return {
     "mfussenegger/nvim-dap",
   },
   lazy = false,
-  cond = function()
-    return env.dotnet_lsp_available()
-  end,
-  cmd = "Dotnet",
+  cond = env.dotnet_lsp_available,
   opts = {
     picker = "telescope",
     lsp = {
@@ -34,7 +31,4 @@ return {
       end,
     },
   },
-  config = function(_, opts)
-    require("easy-dotnet").setup(opts)
-  end,
 }
