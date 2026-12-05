@@ -12,4 +12,5 @@ if [[ -n "$ROOT" && ( "$WINDOW" == frontend || "$WINDOW" == backend ) ]]; then
   dir="$ROOT/$WINDOW"
 fi
 
-tmux new-window -n lazygit -c "$dir" "lazygit"
+# tmux new-window -n lazygit -c "$dir" "lazygit"
+tmux display-popup -E -w 90% -h 90% -d "$dir" "lazygit"
