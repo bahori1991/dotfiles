@@ -25,18 +25,19 @@ TMP_PAYLOAD=$(mktemp)
 echo "$PROMPT" > "$TMP_PAYLOAD"
 TMP_RESPONSE=$(mktemp)
 TMP_ERROR=$(mktemp)
+trap 'rm -f "$TMP_PAYLOAD" "$TMP_RESPONSE" "$TMP_ERROR"' EXIT
 
 # API request via Claude Code
 gum spin --spinner dot --title "Generating git commit message. Please wait..." -- \
-  bash -c "claude -p --model claude-haiku-5-5 --output-format text < $TMP_PAYLOAD > $TMP_RESPONSE 2>$TMP_ERROR"
+  bash -c "claude -p --model claude-haiku-5-5 --output-format text < $TMP_PAYLOAD > $TMP_RESPONSE 2>$TMP_ERROR" || true
 
 MESSAGE=$(cat "$TMP_RESPONSE")
-rm "$TMP_PAYLOAD" "$TMP_RESPONSE" "$TMP_ERROR"
 
 # remove Markdown code fences if the model adds them anyway
 MESSAGE=$(echo "$MESSAGE" | sed '/^```/d')
 
 if [ -z "$MESSAGE" ]; then
+  cat "$TMP_ERROR" >&2
   gum style --foreground 196 "Failed to generate commit message."
   read -n 1 -s -r -p "Press any key to exit..."
   exit 1
