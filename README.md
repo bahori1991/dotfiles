@@ -141,7 +141,7 @@ sqls --version
 
 バージョン更新時は同手順で `~/.local/bin/sqls` を上書きしてください。
 
-> **注意**: 現在 `nvim/lua/plugins/mason-lspconfig.lua` に `vim.lsp.enable("sqls")` は残っていますが、sqls 用の接続設定（`after/lsp/sqls.lua`、`sqls-config.lua` など）は削除済みです。SQL LSP を使うには設定の復元が必要です（§9 の「SQL LSP」参照）。
+> **注意**: 現在 sqls の接続設定（`after/lsp/sqls.lua`、`sqls-config.lua`）と `vim.lsp.enable("sqls")` は削除済みです。SQL LSP を使うには設定の復元が必要です（§9 の「SQL LSP」参照）。
 
 ## 2. リポジトリのクローン
 
@@ -181,7 +181,7 @@ cp ~/.config/dotfiles/git/config.local.example ~/.config/dotfiles/git/config.loc
 # WSL_USER=<Your WSL Username>
 ```
 
-機械ごとの上書きは、`bash/.bash_user.sh` を直接編集するか、必要なファイルを `.bashrc` から `source` してください。`.gitignore` は `**/*.local` と `scripts/user.local.sh` のみ除外しており、`.bashrc` は `*.local` を自動では読み込みません。  
+機械ごとの上書きは、`bash/.bash_user.sh` を直接編集するか、必要なファイルを `.bashrc` から `source` してください。`.gitignore` は `**/*.local` を除外しており（`git/config.local` もこれに含まれます）、`.bashrc` は `*.local` を自動では読み込みません。  
 `scripts/symlink.sh` の Windows Terminal 生成も `WIN_USER` / `WSL_USER` を使います（実行前にログインシェル相当の環境変数が必要な場合は `source ~/.bashrc` 後に symlink を実行）。
 
 ## 4. シンボリックリンクの作成
@@ -250,7 +250,7 @@ Treesitter パーサーのインストール（`sql` 含む）にも数分かか
 
 | 操作 | 説明 |
 |------|------|
-| `<leader>rr` | カーソル下のリクエストを実行（`:belowright horizontal Rest run`） |
+| `<leader>rr` | カーソル下のリクエストを実行（`:belowright horizontal Rest run`、`.http` バッファのみ） |
 | `:Rest run` | 同上 |
 | `:Rest last` | 直前のリクエストを再実行 |
 | `:Rest open` | 結果ペインを開く |
@@ -268,7 +268,7 @@ HTTP ファイル内では `{{HOST}}` のように参照できます。紐付け
 
 - レスポンス body はフックで `gq` フォーマット有効（`response.hooks.format = true`）
 - Cookie は rest.nvim のデータディレクトリに保存（デフォルト動作）
-- ログレベルは `_log_level = "DEBUG"`（トラブル時は `:Rest logs` で確認）
+- ログ出力の設定は既定のまま（トラブル時は `:Rest logs` で確認）
 
 `.http` ファイルの書き方は [IntelliJ HTTP Client 構文](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html) に準じます。最小例:
 
@@ -354,7 +354,7 @@ TS/JS をコンテナ外で開いた場合、format / lint は条件を満たさ
 | Telescope | `bin` / `obj` を常に検索対象から除外（`nvim/lua/plugins/telescope.lua`） |
 | スワップファイル | 無効（`nvim/lua/config/options.lua` で `swapfile = false`） |
 | フォーカス喪失時 | UI を dim（`config/focus-dim.lua`、NvimTree の背景も同期） |
-| VSCode-neovim | VSCode 上で開いた場合は一部のプラグインと設定を読み込まない（`nvim/lua/config/vscode-overrides.lua` は vscode.nvim 用の色上書き） |
+| VSCode-neovim | `vim.g.vscode` による分岐は削除済み（VSCode 上でも同じ設定を読み込みます）。`nvim/lua/config/vscode-overrides.lua` は vscode.nvim 用の色定義です |
 
 ### Markdown プレビュー（mdkite）
 
@@ -412,7 +412,7 @@ TPM 等のプラグインマネージャは使わず、`tmux.conf` と `colors.c
 }
 ```
 
-`claude-statusline.sh` は Claude Code 本体の下部にもモデル名とコンテキスト使用率を表示します。
+`claude-statusline.sh` は Claude Code 本体の下部にもモデル名・コンテキスト使用率・カレントディレクトリ名を表示します。
 
 ### dev セッション終了（`Q`）
 
@@ -450,8 +450,8 @@ Podman コンテナ内（`/run/.containerenv`）では keychain は実行しま�
 
 以前は `sqls` + blink.cmp で PostgreSQL 向けの補完を行う設定（`.lazysql.toml` を読む `databaseurl.lua`、`sqls-config.lua`、`after/lsp/sqls.lua`）がありましたが、現在はリポジトリから削除されています。
 
-- `nvim/lua/plugins/mason-lspconfig.lua` の `vim.lsp.enable("sqls")` は残っています（接続設定がないため、有効にしても機能しません）
-- 補完を使う場合は、設定の復元（または上記行の削除）が必要です
+- `nvim/lua/plugins/mason-lspconfig.lua` から `vim.lsp.enable("sqls")` も削除済みです
+- 補完を使う場合は、接続設定と `vim.lsp.enable("sqls")` の復元が必要です
 - sqlmux（tmux プレフィックス + `S`）は `~/.config/sqlmux/connections.toml` で接続を管理しており、Neovim の SQL LSP とは独立しています
 
 ### zenhan（日本語 IME 自動オフ）
