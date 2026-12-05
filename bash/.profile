@@ -8,5 +8,5 @@ else
     "  BASH_VERSION=${BASH_VERSION:-<unset>}" \
     "  bashrc=$([ -f "$HOME/.bashrc" ] && echo ok || echo missing)" \
     >&2
-  exit 1
+  return 1 2>/dev/null || exit 1
 fi

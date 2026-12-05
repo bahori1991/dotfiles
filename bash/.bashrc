@@ -15,9 +15,8 @@ HISTSIZE=10000
 HISTFILESIZE=10000
 HISTTIMEFORMAT="[%Y/%m/%d %H:%M:%S]"
 HISTCONTROL=ignoreboth
-HISTIGNORE=$"nvim:c:clear:ls:ls *:ll:la:pwd:history:exit"
-PROMPT_COMMAND="history -a; history -c; history -r"
-clear
+HISTIGNORE="nvim:c:clear:ls:ls *:ll:la:pwd:history:exit"
+PROMPT_COMMAND="history -a; history -n${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 
 # Check the window size after each command and, if necessary, update the values of lines and columns
 shopt -s checkwinsize
@@ -40,10 +39,11 @@ if ! shopt -oq posix; then
     source /etc/bash_completion
   fi
 fi
+
 # Load secret key of ssh
-if [ ! -f /run/.containerenv ]; then
-  /usr/bin/keychain -q --nogui $HOME/.ssh/id_rsa 2>/dev/null $HOME/.ssh/id_ed25519 2>/dev/null
-  source $HOME/.keychain/$(uname -n)-sh
+if [ ! -f /run/.containerenv ] && [ -x /usr/bin/keychain ]; then
+  /usr/bin/keychain -q --nogui $HOME/.ssh/id_rsa $HOME/.ssh/id_ed25519 2>/dev/null
+  [ -f "$HOME/.keychain/$(uname -n)-sh" ] && source "$HOME/.keychain/$(uname -n)-sh"
 fi
 
 # vite-plus env (for frontend Vite+)
