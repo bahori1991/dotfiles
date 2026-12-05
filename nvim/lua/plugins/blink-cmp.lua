@@ -13,6 +13,7 @@ return {
   opts = {
     keymap = {
       preset = "super-tab",
+      ["<CR>"] = { "accept", "fallback" },
       ["<Up>"] = false,
       ["<Down>"] = false,
       ["<Left>"] = false,
@@ -34,8 +35,9 @@ return {
         border = "none",
         draw = {
           columns = {
+            { "kind_icon" },
             { "label" },
-            { "kind_icon", "kind", gap = 1 },
+            { "kind", gap = 1 },
             { "label_description" },
           },
         },
