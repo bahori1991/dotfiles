@@ -31,6 +31,7 @@ return {
       },
     },
     spec = {
+      { "<leader>t", group = "Tab (bufferline)" },
       { "<leader>c", group = "Code Actions" },
       { "<leader>d", group = "Diagnostics" },
       { "<leader>f", group = "Telescope" },
