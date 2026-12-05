@@ -6,33 +6,47 @@
 local M = {}
 
 ---@param c table vscode.colors palette from get_colors()
-function M.build_group_overrides(c)
+---@param focused boolean true: application focused, false: unfocused (focus-dim.lua)
+function M.build_focus_groups(c, focused)
+  local bg = focused and c.d_black_10 or c.d_gray_20
   return {
-    NormalNC = { bg = c.d_gray_20, fg = c.d_gray_170 },
-    LineNr = { bg = c.d_black_10, fg = c.d_gray_70 },
-    LineNrNC = { bg = c.d_gray_20, fg = c.d_gray_70 },
+    Normal = { bg = bg, fg = c.d_gray_170 },
     CursorLine = { bg = c.d_gray_20 },
-    CursorLineNC = { bg = c.d_gray_20 },
-    CursorLineNr = { bg = c.d_black_10, fg = c.d_gray_160 },
-    CursorLineNrNC = { bg = c.d_gray_20, fg = c.d_gray_160 },
-    EndOfBuffer = { fg = c.d_black_10, bg = c.d_black_10 },
-    EndOfBufferNC = { fg = c.d_gray_20, bg = c.d_gray_20 },
-    SignColumn = { bg = c.d_black_10, fg = "NONE" },
-    SignColumnNC = { bg = c.d_gray_20, fg = "NONE" },
-    WinBar = { bg = c.d_black_10, fg = c.d_gray_170 },
+    LineNr = { bg = bg, fg = c.d_gray_70 },
+    CursorLineNr = { bg = bg, fg = c.d_gray_160 },
+    SignColumn = { bg = bg, fg = "NONE" },
+    EndOfBuffer = { bg = bg, fg = bg },
+    WinBar = { bg = bg, fg = c.d_gray_170 },
     WinBarNC = { bg = c.d_gray_20, fg = c.d_gray_170 },
+
+    NvimTreeNormal = { bg = bg, fg = c.d_gray_170 },
+    NvimTreeNormalNC = { bg = bg, fg = c.d_gray_170 },
+    NvimTreeSignColumn = { bg = bg, fg = "NONE" },
+    NvimTreeLineNr = { bg = bg, fg = c.d_gray_70 },
+    NvimTreeCursorLine = { bg = c.d_gray_20 },
+    NvimTreeCursorLineNr = { bg = bg, fg = c.d_gray_160 },
+    NvimTreeWinSeparator = { bg = bg, fg = focused and c.d_gray_60 or c.d_gray_20 },
+    NvimTreeEndOfBuffer = { bg = bg, fg = bg },
+    NvimTreeStatusLine = { bg = bg, fg = "NONE" },
+    NvimTreeStatusLineNC = { bg = bg, fg = "NONE" },
+  }
+end
+
+---@param c table vscode.colors palette from get_colors()
+function M.build_group_overrides(c)
+  local groups = {
+    NormalNC = { bg = c.d_gray_20, fg = c.d_gray_170 },
+    LineNrNC = { bg = c.d_gray_20, fg = c.d_gray_70 },
+    CursorLineNC = { bg = c.d_gray_20 },
+    CursorLineNrNC = { bg = c.d_gray_20, fg = c.d_gray_160 },
+    EndOfBufferNC = { fg = c.d_gray_20, bg = c.d_gray_20 },
+    SignColumnNC = { bg = c.d_gray_20, fg = "NONE" },
     Folded = { bg = c.d_black_10, fg = c.d_gray_70 },
     VirtColumn = { fg = c.d_blue_60 },
+    ["@Comment"] = { fg = c.d_green_40, bg = "NONE" },
 
     Directory = { bg = "NONE", fg = c.d_blue_60 },
     OilDir = { bg = "NONE", fg = c.d_blue_60 },
-
-    NvimTreeNormal = { bg = c.d_black_10, fg = c.d_gray_170 },
-    NvimTreeNormalNC = { bg = c.d_gray_20, fg = c.d_gray_170 },
-    NvimTreeSignColumn = { bg = c.d_black_10, fg = "NONE" },
-    NvimTreeLineNr = { bg = c.d_black_10, fg = c.d_gray_70 },
-    NvimTreeCursorLine = { bg = c.d_gray_20 },
-    NvimTreeCursorLineNr = { bg = c.d_black_10, fg = c.d_gray_160 },
 
     BlinkCmpMenu = { fg = c.d_gray_170, bg = c.d_gray_20 },
     BlinkCmpMenuSelection = {
@@ -65,6 +79,8 @@ function M.build_group_overrides(c)
     TelescopeSelection = { fg = c.d_gray_160, bg = c.d_blue_20 },
     TelescopeMatching = { fg = c.d_blue_60, bold = true },
   }
+  -- focused values for the dynamic groups; focus-dim.lua switches them at runtime
+  return vim.tbl_extend("force", groups, M.build_focus_groups(c, true))
 end
 
 ---@param c table vscode.colors palette from get_colors()

@@ -25,5 +25,11 @@ vim.keymap.set("n", "<leader>nl", "<cmd>nohlsearch<bar>redraw!<cr>", {
 vim.keymap.set("n", "gUiw", "gUiwe", { noremap = true })
 
 -- toggle file explorer whether
-local explorer = require("config.explorer")
-vim.keymap.set("n", "<leader>e", explorer.toggle, { desc = "Toggle File/Solution Explorer" })
+vim.keymap.set("n", "<leader>e", function()
+  require("nvim-tree.api").tree.toggle({ focus = false, find_file = true })
+end, { desc = "Toggle File Explorer" })
+
+-- collapse all folders in the file tree
+vim.keymap.set("n", "<leader>w", function()
+  require("nvim-tree.api").tree.collapse_all()
+end, { desc = "Collapse all File Explorer folders" })

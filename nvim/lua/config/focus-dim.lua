@@ -5,6 +5,8 @@
 
 vim.g.nvim_focused = true
 
+local overrides = require("config.vscode-overrides")
+
 local active_wh = table.concat({
   "Normal:Normal",
   "LineNr:LineNr",
@@ -24,10 +26,6 @@ local inactive_wh = table.concat({
   "EndOfBuffer:EndOfBufferNC",
 }, ",")
 
-local tree_bg_only = {
-  "NvimTreeStatusLine",
-  "NvimTreeStatusLineNC",
-}
 local tree_bg_sync = {
   "NvimTreeFolderName",
   "NvimTreeOpenedFolderName",
@@ -39,11 +37,6 @@ local tree_bg_sync = {
 local function is_nvim_tree_win(win)
   local buf = vim.api.nvim_win_get_buf(win)
   return vim.bo[buf].filetype == "NvimTree"
-end
-
-local function is_csharp_explorer_win(win)
-  local buf = vim.api.nvim_win_get_buf(win)
-  return vim.bo[buf].filetype == "csharpexplorer"
 end
 
 local function winhighlight_str(active)
@@ -68,30 +61,23 @@ local function sync_winhighlights()
   end
   local current = vim.api.nvim_get_current_win()
   for _, win in ipairs(vim.api.nvim_list_wins()) do
-    local active = win == current or is_nvim_tree_win(win) or is_csharp_explorer_win(win)
+    local active = win == current or is_nvim_tree_win(win)
     set_winhighlight(win, active)
   end
 end
 
 local function set_pane_hl(focused)
   local c = require("vscode.colors").get_colors()
-  local bg = focused and c.d_black_10 or c.d_gray_20
-  vim.api.nvim_set_hl(0, "Normal", { bg = bg, fg = c.d_gray_170 })
-  vim.api.nvim_set_hl(0, "CursorLine", { bg = focused and c.d_gray_20 or c.d_gray_20 })
-  vim.api.nvim_set_hl(0, "LineNr", { bg = bg, fg = c.d_gray_70 })
-  vim.api.nvim_set_hl(0, "CursorLineNr", { bg = bg, fg = c.d_gray_160 })
-  vim.api.nvim_set_hl(0, "SignColumn", { fg = "NONE", bg = bg })
-  vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = bg, fg = bg })
-  if focused then
-    vim.api.nvim_set_hl(0, "WinBar", { bg = bg, fg = c.d_gray_170 })
-    vim.api.nvim_set_hl(0, "WinBarNC", { bg = c.d_gray_20, fg = c.d_gray_170 })
-  else
-    vim.api.nvim_set_hl(0, "WinBar", { bg = bg, fg = c.d_gray_170 })
-    vim.api.nvim_set_hl(0, "WinBarNC", { bg = bg, fg = c.d_gray_170 })
+  for name, hl in pairs(overrides.build_focus_groups(c, focused)) do
+    vim.api.nvim_set_hl(0, name, hl)
   end
+  local bg = focused and c.d_black_10 or c.d_gray_20
   local tab = vim.api.nvim_get_hl(0, { name = "BufferLineBufferSelected", link = false })
   tab.bg = bg
   vim.api.nvim_set_hl(0, "BufferLineBufferSelected", tab)
+  local dup = vim.api.nvim_get_hl(0, { name = "BufferLineDuplicateSelected", link = false })
+  dup.bg = bg
+  vim.api.nvim_set_hl(0, "BufferLineDuplicateSelected", dup)
   -- bufferline copies bg into these icon groups once at creation (cached), so update them here
   for name in pairs(vim.api.nvim_get_hl(0, {})) do
     if name:match("^BufferLineDevIcon.*Selected$") then
@@ -100,7 +86,7 @@ local function set_pane_hl(focused)
       vim.api.nvim_set_hl(0, name, icon)
     end
   end
-  -- tabline area right of the tabs: gray when focused (d_gray_20 is nearest to unselected tab #353535)
+  -- tabline area right of the tabs: gray when focused (same color as the unselected tab background in bufferline.lua)
   local fill = vim.api.nvim_get_hl(0, { name = "BufferLineFill", link = false })
   fill.bg = focused and c.d_gray_20 or bg
   vim.api.nvim_set_hl(0, "BufferLineFill", fill)
@@ -109,21 +95,7 @@ end
 local function set_tree_hl(focused)
   local c = require("vscode.colors").get_colors()
   local bg = focused and c.d_black_10 or c.d_gray_20
-  local cl = focused and c.d_gray_20 or c.d_gray_20
-  vim.api.nvim_set_hl(0, "NvimTreeNormal", { bg = bg, fg = c.d_gray_170 })
-  vim.api.nvim_set_hl(0, "NvimTreeNormalNC", { bg = bg, fg = c.d_gray_170 })
-  vim.api.nvim_set_hl(0, "NvimTreeSignColumn", { bg = bg, fg = "NONE" })
-  vim.api.nvim_set_hl(0, "NvimTreeLineNr", { bg = bg, fg = c.d_gray_70 })
-  vim.api.nvim_set_hl(0, "NvimTreeCursorLine", { bg = cl })
-  vim.api.nvim_set_hl(0, "NvimTreeCursorLineNr", { bg = bg, fg = c.d_gray_160 })
-  vim.api.nvim_set_hl(0, "NvimTreeWinSeparator", {
-    bg = bg,
-    fg = focused and c.d_gray_60 or c.d_gray_20,
-  })
-  vim.api.nvim_set_hl(0, "NvimTreeEndOfBuffer", { bg = bg, fg = bg })
-  for _, group in ipairs(tree_bg_only) do
-    vim.api.nvim_set_hl(0, group, { bg = bg, fg = "NONE" })
-  end
+  -- default = true: only fills groups that have no definition yet (kept out of the shared table on purpose)
   for _, group in ipairs(tree_bg_sync) do
     vim.api.nvim_set_hl(0, group, { bg = bg, default = true })
   end
@@ -189,7 +161,7 @@ vim.api.nvim_create_autocmd("WinLeave", {
 
 vim.api.nvim_create_autocmd("FileType", {
   group = focus_au,
-  pattern = { "NvimTree", "csharpexplorer" },
+  pattern = { "NvimTree" },
   callback = function()
     sync_tree_buf()
   end,

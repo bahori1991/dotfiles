@@ -10,11 +10,6 @@ return {
     "nvim-tree/nvim-web-devicons",
   },
   opts = {
-    log = {
-      enable = true,
-      truncate = true,
-      types = { watcher = true },
-    },
     update_focused_file = {
       enable = true,
       update_cwd = true,
@@ -71,8 +66,6 @@ return {
       custom = {
         "^\\.git$",
         "^\\.git/",
-        "^\\.cursor$",
-        "^\\.cursor/",
       },
     },
     filesystem_watchers = {
@@ -83,18 +76,32 @@ return {
     on_attach = function(bufnr)
       local api = require("nvim-tree.api")
       api.map.on_attach.default(bufnr)
-      local function opts(desc)
-        return {
-          desc = "nvim-tree: " .. desc,
-          buffer = bufnr,
-          noremap = true,
-          silent = true,
-          nowait = true,
-        }
-      end
-      vim.keymap.set("n", "w", function()
-        api.tree.collapse_all()
-      end, opts("Close all file trees"))
     end,
   },
+  config = function(_, opts)
+    require("nvim-tree").setup(opts)
+    -- run fn and return focus to the window that was active before it
+    local function keep_focus(fn)
+      local prev_win = vim.api.nvim_get_current_win()
+      fn()
+      if vim.api.nvim_win_is_valid(prev_win) then
+        vim.api.nvim_set_current_win(prev_win)
+      end
+    end
+
+    -- open the explorer whenever a file buffer is shown, unless it is already open
+    vim.api.nvim_create_autocmd("BufWinEnter", {
+      group = vim.api.nvim_create_augroup("ExplorerOpenOnFile", { clear = true }),
+      desc = "Open file explorer when a file is opened",
+      callback = function(args)
+        if vim.bo[args.buf].buftype ~= "" or vim.api.nvim_buf_get_name(args.buf) == "" then
+          return
+        end
+        local api = require("nvim-tree.api")
+        keep_focus(function()
+          api.tree.open({ find_file = true })
+        end)
+      end,
+    })
+  end,
 }
