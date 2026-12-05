@@ -5,19 +5,22 @@
 -- =====================================================================================================
 
 local BASE_IGNORE = {
-  "node_modules",
-  "%.DS_STORE",
-  "%.git",
+  "^node_modules/",
+  "/node_modules/",
+  "%.DS_Store",
+  "%.git/",
   "%.pnpm%-store",
   "%.tanstack",
   "%.vite-hooks",
-  "[/\\\\]?obj[/\\\\]",
-  "[/\\\\]?bin[/\\\\]",
+  "^obj/",
+  "/obj/",
+  "^obj\\",
+  "\\obj\\",
+  "^bin/",
+  "/bin/",
+  "^bin\\",
+  "\\bin\\",
 }
-local function file_ignore_patterns()
-  local patterns = vim.deepcopy(BASE_IGNORE)
-  return patterns
-end
 
 return {
   "nvim-telescope/telescope.nvim",
@@ -30,26 +33,8 @@ return {
   },
   cmd = "Telescope",
   keys = {
-    {
-      "<leader>ff",
-      function()
-        require("telescope.builtin").find_files({
-          hidden = true,
-          no_ignore = false,
-          file_ignore_patterns = file_ignore_patterns(),
-        })
-      end,
-      desc = "Find Files (Telescope)",
-    },
-    {
-      "<leader>fg",
-      function()
-        require("telescope.builtin").live_grep({
-          file_ignore_patterns = file_ignore_patterns(),
-        })
-      end,
-      desc = "Live Grep (Telescope)",
-    },
+    { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find Files (Telescope)" },
+    { "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Live Grep (Telescope)" },
     { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Buffers (Telescope)" },
     { "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help Tags (Telescope)" },
     { "<leader>fn", "<cmd>Telescope notify<cr>", desc = "Notification History (Telescope)" },
