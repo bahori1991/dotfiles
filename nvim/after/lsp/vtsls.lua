@@ -7,13 +7,13 @@ return {
   settings = {
     typescript = {
       preferences = {
-        useLabelDetailsInCompetionEntries = true,
+        useLabelDetailsInCompletionEntries = true,
         includeCompletionsForImportStatements = true,
       },
     },
     javascript = {
       preferences = {
-        useLabelDetailsInCompetionEntries = true,
+        useLabelDetailsInCompletionEntries = true,
         includeCompletionsForImportStatements = true,
       },
     },
