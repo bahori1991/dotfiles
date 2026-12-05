@@ -1,6 +1,6 @@
 
 # Get PATH
-alias path="echo $PATH | tr ':' '\n'"
+alias path='echo "$PATH" | tr ":" "\n"'
 
 # Confirm before copy, move and remove file
 alias cp="cp -i"
@@ -100,17 +100,12 @@ function lta() {
   if [[ "$1" =~ ^[0-9]+$ ]]; then
     depth="$1"
     shift
-  else
-    depth=1
   fi
   command eza -hla --tree --level="$depth" --icons --group-directories-first --git "$@"
 }
-
-# tmux
-alias tmux="tmux -f ~/.config/dotfiles/tmux/tmux.conf"
 
 # podman
 alias docker="podman"
 
 # Update symlinks of dotfiles
-alias updatesymlink="source ~/.config/dotfiles/scripts/symlink.sh"
+alias updatesymlink="bash ~/.config/dotfiles/scripts/symlink.sh"
