@@ -3,4 +3,4 @@
 [color]
   ui = auto
 [include]
-  path = ~/.config/dotfiles/git/config.local
+  path = config.local

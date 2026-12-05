@@ -1,8 +1,4 @@
-# git local
-git/config.local
-
 # Machine-specific overrides
-scripts/user.local.sh
 **/*.local
 
 # Editor / OS artifacts
