@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DOTFILES_SQLMUX="$HOME/.config/dotfiles/sqlmux"
+DOTFILES_SQLMUX="${DOTFILES_DIR:-$HOME/.config/dotfiles}/sqlmux"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/sqlmux"
