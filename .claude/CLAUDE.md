@@ -27,7 +27,3 @@
 ## Answer Style
 - Put the conclusion first and supplementary details after. Prioritize brevity.
 - Ask questions only when an unclear point affects the answer; otherwise answer with the most likely interpretation and state the assumptions.
-
-## graphify
-- **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
-When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.

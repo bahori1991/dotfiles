@@ -76,7 +76,7 @@ return {
       },
     },
     filesystem_watchers = {
-      ignore_dirs = { "/node_modules", "/\\.git$", "/bin$", "/obj$", "/graphify-out$" },
+      ignore_dirs = { "/node_modules", "/\\.git$", "/bin$", "/obj$" },
     },
     disable_netrw = true,
     hijack_netrw = true,
