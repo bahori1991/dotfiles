@@ -9,7 +9,6 @@ local build_dirs = { bin = true, obj = true }
 
 return {
   "stevearc/oil.nvim",
-  cond = not vim.g.vscode,
   lazy = false,
   dependencies = {
     { "nvim-tree/nvim-web-devicons" },

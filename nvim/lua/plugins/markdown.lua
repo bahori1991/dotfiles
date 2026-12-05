@@ -6,7 +6,6 @@
 
 return {
   "tadmccorkle/markdown.nvim",
-  cond = not vim.g.vscode,
   ft = "markdown",
   opts = {
     mappings = {
