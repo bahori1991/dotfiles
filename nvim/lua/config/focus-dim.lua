@@ -75,35 +75,50 @@ end
 
 local function set_pane_hl(focused)
   local c = require("vscode.colors").get_colors()
-  local bg = focused and c.vscBack or c.vscTabOther
-  vim.api.nvim_set_hl(0, "Normal", { bg = bg, fg = c.vscFront })
-  vim.api.nvim_set_hl(0, "CursorLine", { bg = focused and c.vscLeftMid or c.vscTabOther })
-  vim.api.nvim_set_hl(0, "LineNr", { bg = bg, fg = c.vscLineNumber })
-  vim.api.nvim_set_hl(0, "CursorLineNr", { bg = bg, fg = c.vscPopupFront })
+  local bg = focused and c.d_black_10 or c.d_gray_20
+  vim.api.nvim_set_hl(0, "Normal", { bg = bg, fg = c.d_gray_170 })
+  vim.api.nvim_set_hl(0, "CursorLine", { bg = focused and c.d_gray_20 or c.d_gray_20 })
+  vim.api.nvim_set_hl(0, "LineNr", { bg = bg, fg = c.d_gray_70 })
+  vim.api.nvim_set_hl(0, "CursorLineNr", { bg = bg, fg = c.d_gray_160 })
   vim.api.nvim_set_hl(0, "SignColumn", { fg = "NONE", bg = bg })
   vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = bg, fg = bg })
   if focused then
-    vim.api.nvim_set_hl(0, "WinBar", { bg = bg, fg = c.vscFront })
-    vim.api.nvim_set_hl(0, "WinBarNC", { bg = c.vscTabOther, fg = c.vscFront })
+    vim.api.nvim_set_hl(0, "WinBar", { bg = bg, fg = c.d_gray_170 })
+    vim.api.nvim_set_hl(0, "WinBarNC", { bg = c.d_gray_20, fg = c.d_gray_170 })
   else
-    vim.api.nvim_set_hl(0, "WinBar", { bg = bg, fg = c.vscFront })
-    vim.api.nvim_set_hl(0, "WinBarNC", { bg = bg, fg = c.vscFront })
+    vim.api.nvim_set_hl(0, "WinBar", { bg = bg, fg = c.d_gray_170 })
+    vim.api.nvim_set_hl(0, "WinBarNC", { bg = bg, fg = c.d_gray_170 })
   end
+  local tab = vim.api.nvim_get_hl(0, { name = "BufferLineBufferSelected", link = false })
+  tab.bg = bg
+  vim.api.nvim_set_hl(0, "BufferLineBufferSelected", tab)
+  -- bufferline copies bg into these icon groups once at creation (cached), so update them here
+  for name in pairs(vim.api.nvim_get_hl(0, {})) do
+    if name:match("^BufferLineDevIcon.*Selected$") then
+      local icon = vim.api.nvim_get_hl(0, { name = name, link = false })
+      icon.bg = bg
+      vim.api.nvim_set_hl(0, name, icon)
+    end
+  end
+  -- tabline area right of the tabs: gray when focused (d_gray_20 is nearest to unselected tab #353535)
+  local fill = vim.api.nvim_get_hl(0, { name = "BufferLineFill", link = false })
+  fill.bg = focused and c.d_gray_20 or bg
+  vim.api.nvim_set_hl(0, "BufferLineFill", fill)
 end
 
 local function set_tree_hl(focused)
   local c = require("vscode.colors").get_colors()
-  local bg = focused and c.vscBack or c.vscTabOther
-  local cl = focused and c.vscLeftMid or c.vscTabOther
-  vim.api.nvim_set_hl(0, "NvimTreeNormal", { bg = bg, fg = c.vscFront })
-  vim.api.nvim_set_hl(0, "NvimTreeNormalNC", { bg = bg, fg = c.vscFront })
+  local bg = focused and c.d_black_10 or c.d_gray_20
+  local cl = focused and c.d_gray_20 or c.d_gray_20
+  vim.api.nvim_set_hl(0, "NvimTreeNormal", { bg = bg, fg = c.d_gray_170 })
+  vim.api.nvim_set_hl(0, "NvimTreeNormalNC", { bg = bg, fg = c.d_gray_170 })
   vim.api.nvim_set_hl(0, "NvimTreeSignColumn", { bg = bg, fg = "NONE" })
-  vim.api.nvim_set_hl(0, "NvimTreeLineNr", { bg = bg, fg = c.vscLineNumber })
+  vim.api.nvim_set_hl(0, "NvimTreeLineNr", { bg = bg, fg = c.d_gray_70 })
   vim.api.nvim_set_hl(0, "NvimTreeCursorLine", { bg = cl })
-  vim.api.nvim_set_hl(0, "NvimTreeCursorLineNr", { bg = bg, fg = c.vscPopupFront })
+  vim.api.nvim_set_hl(0, "NvimTreeCursorLineNr", { bg = bg, fg = c.d_gray_160 })
   vim.api.nvim_set_hl(0, "NvimTreeWinSeparator", {
     bg = bg,
-    fg = focused and c.vscSplitDark or c.vscTabOther,
+    fg = focused and c.d_gray_60 or c.d_gray_20,
   })
   vim.api.nvim_set_hl(0, "NvimTreeEndOfBuffer", { bg = bg, fg = bg })
   for _, group in ipairs(tree_bg_only) do

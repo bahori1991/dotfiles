@@ -5,104 +5,93 @@
 
 local M = {}
 
-M.color_overrides = {
-  vscPopupBack = "#282828",
-  vscCursorDarkDark = "#2a2a2a",
-  vscTabOutside = "#2d2d2e",
-  vscTabOther = "#353535",
-  vscSplitThumb = "#4a4a4a",
-  vscSplitDark = "#4c4c4c",
-  vscContext = "#484848",
-  vscGreen = "#7cb668",
-}
-
 ---@param c table vscode.colors palette from get_colors()
 function M.build_group_overrides(c)
   return {
-    NormalNC = { bg = c.vscTabOther, fg = c.vscFront },
-    LineNr = { bg = c.vscBack, fg = c.vscLineNumber },
-    LineNrNC = { bg = c.vscTabOther, fg = c.vscLineNumber },
-    CursorLine = { bg = c.vscLeftMid },
-    CursorLineNC = { bg = c.vscTabOther },
-    CursorLineNr = { bg = c.vscBack, fg = c.vscPopupFront },
-    CursorLineNrNC = { bg = c.vscTabOther, fg = c.vscPopupFront },
-    EndOfBuffer = { fg = c.vscBack, bg = c.vscBack },
-    EndOfBufferNC = { fg = c.vscTabOther, bg = c.vscTabOther },
-    SignColumn = { bg = c.vscBack, fg = "NONE" },
-    SignColumnNC = { bg = c.vscTabOther, fg = "NONE" },
-    WinBar = { bg = c.vscBack, fg = c.vscFront },
-    WinBarNC = { bg = c.vscTabOther, fg = c.vscFront },
-    Folded = { bg = c.vscBack, fg = c.vscLineNumber },
-    VirtColumn = { fg = c.vscBlue },
+    NormalNC = { bg = c.d_gray_20, fg = c.d_gray_170 },
+    LineNr = { bg = c.d_black_10, fg = c.d_gray_70 },
+    LineNrNC = { bg = c.d_gray_20, fg = c.d_gray_70 },
+    CursorLine = { bg = c.d_gray_20 },
+    CursorLineNC = { bg = c.d_gray_20 },
+    CursorLineNr = { bg = c.d_black_10, fg = c.d_gray_160 },
+    CursorLineNrNC = { bg = c.d_gray_20, fg = c.d_gray_160 },
+    EndOfBuffer = { fg = c.d_black_10, bg = c.d_black_10 },
+    EndOfBufferNC = { fg = c.d_gray_20, bg = c.d_gray_20 },
+    SignColumn = { bg = c.d_black_10, fg = "NONE" },
+    SignColumnNC = { bg = c.d_gray_20, fg = "NONE" },
+    WinBar = { bg = c.d_black_10, fg = c.d_gray_170 },
+    WinBarNC = { bg = c.d_gray_20, fg = c.d_gray_170 },
+    Folded = { bg = c.d_black_10, fg = c.d_gray_70 },
+    VirtColumn = { fg = c.d_blue_60 },
 
-    Directory = { bg = "NONE", fg = c.vscBlue },
-    OilDir = { bg = "NONE", fg = c.vscBlue },
+    Directory = { bg = "NONE", fg = c.d_blue_60 },
+    OilDir = { bg = "NONE", fg = c.d_blue_60 },
 
-    NvimTreeNormal = { bg = c.vscBack, fg = c.vscFront },
-    NvimTreeNormalNC = { bg = c.vscTabOther, fg = c.vscFront },
-    NvimTreeSignColumn = { bg = c.vscBack, fg = "NONE" },
-    NvimTreeLineNr = { bg = c.vscBack, fg = c.vscLineNumber },
-    NvimTreeCursorLine = { bg = c.vscLeftMid },
-    NvimTreeCursorLineNr = { bg = c.vscBack, fg = c.vscPopupFront },
+    NvimTreeNormal = { bg = c.d_black_10, fg = c.d_gray_170 },
+    NvimTreeNormalNC = { bg = c.d_gray_20, fg = c.d_gray_170 },
+    NvimTreeSignColumn = { bg = c.d_black_10, fg = "NONE" },
+    NvimTreeLineNr = { bg = c.d_black_10, fg = c.d_gray_70 },
+    NvimTreeCursorLine = { bg = c.d_gray_20 },
+    NvimTreeCursorLineNr = { bg = c.d_black_10, fg = c.d_gray_160 },
 
-    BlinkCmpMenu = { fg = c.vscFront, bg = c.vscLeftMid },
+    BlinkCmpMenu = { fg = c.d_gray_170, bg = c.d_gray_20 },
     BlinkCmpMenuSelection = {
-      fg = c.vscPopupFront,
-      bg = c.vscPopupHighlightBlue,
+      fg = c.d_gray_160,
+      bg = c.d_blue_20,
     },
-    BlinkPairsYellow = { fg = "#ffd700" },
-    BlinkPairsPink = { fg = "#da70d6" },
-    BlinkPairsBlue = { fg = "#179fff" },
-    BlinkPairsUnmatched = { fg = c.vscRed, bold = true },
-    BlinkPairsMatchParen = { fg = c.vscOrange, bold = true },
+    BlinkPairsYellow = { fg = c.d_yellow_40 },
+    BlinkPairsPink = { fg = c.d_pink_10 },
+    BlinkPairsBlue = { fg = c.d_blue_90 },
+    BlinkPairsUnmatched = { fg = c.d_red_40, bold = true },
+    BlinkPairsMatchParen = { fg = c.d_orange_10, bold = true },
 
-    NormalFloat = { fg = c.vscFront, bg = c.vscPopupBack },
-    FloatBorder = { fg = c.vscBlue, bg = c.vscPopupBack },
-    LspFloatWinNormal = { fg = c.vscFront, bg = c.vscLeftMid },
-    LspFloatWinBorder = { fg = c.vscSplitLight, bg = c.vscLeftMid },
-    Pmenu = { fg = c.vscPopupFront, bg = c.vscLeftMid },
-    PmenuSel = { fg = c.vscPopupFront, bg = c.vscPopupHighlightBlue },
+    NormalFloat = { fg = c.d_gray_170, bg = c.d_black_40 },
+    FloatBorder = { fg = c.d_blue_60, bg = c.d_black_40 },
+    LspFloatWinNormal = { fg = c.d_gray_170, bg = c.d_gray_20 },
+    LspFloatWinBorder = { fg = c.d_gray_130, bg = c.d_gray_20 },
+    Pmenu = { fg = c.d_gray_160, bg = c.d_gray_20 },
+    PmenuSel = { fg = c.d_gray_160, bg = c.d_blue_20 },
 
-    TelescopePromptNormal = { fg = c.vscFront, bg = c.vscBack },
-    TelescopePromptBorder = { fg = c.vscBlue, bg = c.vscBack },
-    TelescopePromptPrefix = { fg = c.vscSplitLight, bg = c.vscBack },
-    TelescopePromptTitle = { fg = c.vscFront, bg = c.vscBack },
-    TelescopeResultsNormal = { fg = c.vscFront, bg = c.vscBack },
-    TelescopeResultsBorder = { fg = c.vscBlue, bg = c.vscBack },
-    TelescopeResultsTitle = { fg = c.vscFront, bg = c.vscBack },
-    TelescopePreviewNormal = { fg = c.vscFront, bg = c.vscBack },
-    TelescopePreviewBorder = { fg = c.vscBlue, bg = c.vscBack },
-    TelescopePreviewTitle = { fg = c.vscFront, bg = c.vscBack },
-    TelescopeSelection = { fg = c.vscPopupFront, bg = c.vscPopupHighlightBlue },
-    TelescopeMatching = { fg = c.vscBlue, bold = true },
+    TelescopePromptNormal = { fg = c.d_gray_170, bg = c.d_black_10 },
+    TelescopePromptBorder = { fg = c.d_blue_60, bg = c.d_black_10 },
+    TelescopePromptPrefix = { fg = c.d_gray_130, bg = c.d_black_10 },
+    TelescopePromptTitle = { fg = c.d_gray_170, bg = c.d_black_10 },
+    TelescopeResultsNormal = { fg = c.d_gray_170, bg = c.d_black_10 },
+    TelescopeResultsBorder = { fg = c.d_blue_60, bg = c.d_black_10 },
+    TelescopeResultsTitle = { fg = c.d_gray_170, bg = c.d_black_10 },
+    TelescopePreviewNormal = { fg = c.d_gray_170, bg = c.d_black_10 },
+    TelescopePreviewBorder = { fg = c.d_blue_60, bg = c.d_black_10 },
+    TelescopePreviewTitle = { fg = c.d_gray_170, bg = c.d_black_10 },
+    TelescopeSelection = { fg = c.d_gray_160, bg = c.d_blue_20 },
+    TelescopeMatching = { fg = c.d_blue_60, bold = true },
   }
 end
 
 ---@param c table vscode.colors palette from get_colors()
 function M.build_lualine_theme(c)
-  local bg = c.vscLeftDark
-  local bg2 = c.vscLeftMid
-  local fg_dim = c.vscPopupFront
+  local bg = c.d_black_40
+  local bg2 = c.d_gray_20
+  local fg_dim = c.d_gray_160
   local function section(mode_bg)
     return {
-      a = { fg = c.vscBack, bg = mode_bg, gui = "bold" },
+      a = { fg = c.d_black_10, bg = mode_bg, gui = "bold" },
       b = { fg = mode_bg, bg = bg2 },
       c = { fg = fg_dim, bg = bg },
       x = { fg = fg_dim, bg = bg },
       y = { fg = fg_dim, bg = bg2 },
-      z = { fg = c.vscBack, bg = mode_bg },
+      z = { fg = c.d_black_10, bg = mode_bg },
     }
   end
   return {
-    normal = section(c.vscBlue),
-    insert = section(c.vscGreen),
-    visual = section(c.vscOrange),
-    visual_line = section(c.vscOrange),
-    visual_block = section(c.vscOrange),
-    replace = section(c.vscPink),
-    replace_char = section(c.vscPink),
-    command = section(c.vscYellow),
-    terminal = section(c.vscYellow),
+    normal = section(c.d_blue_60),
+    insert = section(c.d_green_30),
+    visual = section(c.d_orange_10),
+    visual_line = section(c.d_orange_10),
+    visual_block = section(c.d_orange_10),
+    replace = section(c.d_pink_10),
+    replace_char = section(c.d_pink_10),
+    command = section(c.d_yellow_30),
+    terminal = section(c.d_yellow_30),
     inactive = {
       a = { fg = fg_dim, bg = bg, gui = "bold" },
       b = { fg = fg_dim, bg = bg },

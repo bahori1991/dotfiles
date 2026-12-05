@@ -7,11 +7,10 @@
 local overrides = require("config.vscode-overrides")
 return {
   "mofiqul/vscode.nvim",
+  cond = not vim.g.vscode,
   lazy = false,
   priority = 1000,
-  opts = {
-    color_overrides = overrides.color_overrides,
-  },
+  opts = {},
   config = function(_, opts)
     require("vscode").setup(opts)
     local vscode_config = require("vscode.config")
