@@ -27,28 +27,14 @@ export GIT_PS1_SHOWUPSTREAM=true
 __prompt_ctx() {
   if [ -f /run/.containerenv ]; then
     if [ -n "${CONTAINER_NAME}" ]; then
-      printf '\e[92m<%s>\e[0m' "${CONTAINER_NAME}"
+      printf '\001\e[92m\002<%s>\001\e[0m\002' "${CONTAINER_NAME}"
     else
-      printf '\e[92m[container]\e[0m'
+      printf '\001\e[92m\002[container]\001\e[0m\002'
     fi
   elif [ -n "${WSL_DISTRO_NAME:-}" ]; then
-    printf '\e[92m[WSL]\e[0m'
+    printf '\001\e[92m\002[WSL]\001\e[0m\002'
   else
-    printf '\e[92m[host]\e[0m'
-  fi
-}
-
-# Get UserName 
-__prompt_username() {
-  id -un 2>/dev/null || printf '%s' "${USER:-?}"
-}
-
-# Display User and Host
-__prompt_user_and_host() {
-  if [ "$color_prompt" = yes ]; then
-    printf '\e[34m %s@%s\e[0m' "$(__prompt_username)" "$HOSTNAME"
-  else
-    printf '%s@%s' "$(__prompt_username)" "$HOSTNAME"
+    printf '\001\e[92m\002[host]\001\e[0m\002'
   fi
 }
 
@@ -57,7 +43,7 @@ __prompt_path() {
   local home="${HOME%/}"
   local dir="${PWD/#${home}/'~'}"
   if [ "$color_prompt" = yes ]; then
-    printf '\e[93m󰉋 %s\e[0m' "$dir"
+    printf '\001\e[93m\002󰉋 %s\001\e[0m\002' "$dir"
   else
     printf '%s' "$dir"
   fi
@@ -65,18 +51,21 @@ __prompt_path() {
 
 # Get current branch of git
 __prompt_git() {
-  git rev-parse --git-dir >/dev/null 2>&1 || return 0
+  declare -F __git_ps1 >/dev/null 2>&1 || return 0
+  local info
+  info=$(__git_ps1 '(%s)')
+  [ -n "$info" ] || return 0
   if [ "$color_prompt" = yes ]; then
-    if declare -F __git_ps1 >/dev/null 2>&1; then
-      printf '\e[31m󰊢 %s \e[0m' "$(__git_ps1 '(%s)')"
-    fi
+    printf '\001\e[31m\002󰊢 %s \001\e[0m\002' "$info"
   else
-    if declare -F __git_ps1 >/dev/null 2>&1; then
-      printf '%s' "$(__git_ps1 '(%s)')"
-    fi
+    printf '%s' "$info"
   fi
 }
 
 # Display PS1
-PS1='$(__prompt_ctx)${debian_chroot:+($debian_chroot)} $(__prompt_user_and_host) $(__prompt_path) $(__prompt_git)\n> '
+if [ "$color_prompt" = yes ]; then
+  PS1='$(__prompt_ctx)${debian_chroot:+($debian_chroot)} \[\e[34m\] \u@\H\[\e[0m\] $(__prompt_path) $(__prompt_git)\n> '
+else
+  PS1='$(__prompt_ctx)${debian_chroot:+($debian_chroot)}  \u@\H $(__prompt_path) $(__prompt_git)\n> '
+fi
 
