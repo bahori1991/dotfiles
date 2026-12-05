@@ -24,6 +24,23 @@ return {
       init = luarocks_style_path,
     },
   },
+  keys = {
+    {
+      "<leader>rr",
+      function()
+        vim.cmd("belowright horizontal Rest run")
+        for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+          local buf = vim.api.nvim_win_get_buf(win)
+          if vim.b[buf].__pane_group == "rest_nvim_result" then
+            vim.api.nvim_set_current_win(win)
+            break
+          end
+        end
+      end,
+      ft = "http",
+      desc = "Run HTTP Request (rest.nvim)",
+    },
+  },
   config = function()
     local fidget_handle = require("fidget.progress.handle")
     local create = fidget_handle.create
@@ -38,7 +55,6 @@ return {
       return create(msg)
     end
     vim.g.rest_nvim = {
-      _log_level = "DEBUG",
       env = {
         enable = true,
         pattern = ".*%.env.*",
@@ -49,18 +65,5 @@ return {
         },
       },
     }
-    vim.keymap.set("n", "<leader>rr", function()
-      vim.cmd("belowright horizontal Rest run")
-      for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
-        local buf = vim.api.nvim_win_get_buf(win)
-        if vim.b[buf].__pane_group == "rest_nvim_result" then
-          vim.api.nvim_set_current_win(win)
-          break
-        end
-      end
-    end, {
-      buffer = true,
-      desc = "Run HTTP Request (rest.nvim)",
-    })
   end,
 }
