@@ -64,11 +64,6 @@ function M.setup_osc52()
   vim.opt.clipboard = "unnamedplus"
 end
 
-function M.setup_disabled()
-  vim.g.clipboard = nil
-  vim.opt.clipboard = ""
-end
-
 if M.wsl_clipboard_available() then
   M.setup_wsl_clipboard()
 else

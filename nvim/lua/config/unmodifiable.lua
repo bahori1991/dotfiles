@@ -12,10 +12,13 @@ local globs = {
   "**/routeTree.gen.ts",
 }
 
-local function matches_any_glob(path, _globs)
+-- compiled once at load time
+local patterns = vim.tbl_map(vim.glob.to_lpeg, globs)
+
+local function matches_any_glob(path)
   path = vim.fn.fnamemodify(path, ":p")
-  for _, glob in ipairs(_globs) do
-    if vim.glob.to_lpeg(glob):match(path) then
+  for _, pattern in ipairs(patterns) do
+    if pattern:match(path) then
       return true
     end
   end
@@ -23,9 +26,10 @@ local function matches_any_glob(path, _globs)
 end
 
 vim.api.nvim_create_autocmd("BufReadPost", {
+  group = vim.api.nvim_create_augroup("Unmodifiable", { clear = true }),
   callback = function(args)
     local name = vim.api.nvim_buf_get_name(args.buf)
-    if name == "" or not matches_any_glob(name, globs) then
+    if name == "" or not matches_any_glob(name) then
       return
     end
     vim.bo[args.buf].modifiable = false

@@ -3,29 +3,6 @@
 -- ABOUT: set indent by filetype
 -- =====================================================================================================
 
-local function set_indent(width)
-  vim.bo.expandtab = true
-  vim.bo.tabstop = width
-  vim.bo.shiftwidth = width
-  vim.bo.softtabstop = width
-end
-
-local indent_4 = {
-  cs = true,
-}
-
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "*",
-  callback = function(args)
-    local ft = args.match
-    if indent_4[ft] then
-      set_indent(4)
-    else
-      set_indent(2)
-    end
-  end,
-})
-
 -- Copy the indent of the line above; shortcut: a blank line above clears the indent
 local function match_indent_above()
   local row, col = unpack(vim.api.nvim_win_get_cursor(0))

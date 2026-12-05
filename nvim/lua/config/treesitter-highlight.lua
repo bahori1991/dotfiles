@@ -9,6 +9,7 @@ vim.treesitter.language.register("xml", "csproj")
 vim.treesitter.language.register("xml", "dotnetprops")
 
 vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("TreesitterHighlight", { clear = true }),
   callback = function(args)
     local ft = args.match
     if ft == "" then

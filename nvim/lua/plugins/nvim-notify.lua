@@ -9,6 +9,7 @@ return {
   event = "VeryLazy",
   opts = {
     top_down = false,
+    merge_duplicates = false,
     render = "default",
     stages = "static",
     timeout = 2000,

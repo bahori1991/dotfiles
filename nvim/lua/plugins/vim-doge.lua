@@ -11,8 +11,8 @@ return {
     "lua",
     "javascript",
     "typescript",
-    "tsx",
-    "jsx",
+    "javascriptreact",
+    "typescriptreact",
     "cs",
   },
   init = function()
