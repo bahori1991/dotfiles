@@ -13,11 +13,7 @@ function M.setup()
     local tail = line:sub(col + 1)
     local tag = head:match("<([%w%-:%.]+)[^>]*>$")
     if not tag or tail:sub(1, #tag + 3) ~= "</" .. tag .. ">" then
-      local global = vim.iter(vim.api.nvim_get_keymap("i")):find(function(m)
-        return m.lhs == "<CR>"
-      end)
-      local keys = global and (global.callback and global.callback() or global.rhs) or "<CR>"
-      vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(keys, true, false, true), "n", false)
+      require("config.cr-fallback").feed_global_cr()
       return
     end
     local indent = line:match("^%s*")
