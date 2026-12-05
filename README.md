@@ -1,6 +1,6 @@
 # dotfiles
 
-Bash / Neovim / tmux / lazygit / Git などの個人設定をまとめたリポジトリです。  
+Bash / Neovim / tmux / lazygit / Git / Claude Code などの個人設定をまとめたリポジトリです。  
 WSL2 上の Linux 環境を主な想定としていますが、Linux 単体でも利用できます。
 
 ## 含まれる設定
@@ -9,6 +9,7 @@ WSL2 上の Linux 環境を主な想定としていますが、Linux 単体で�
 |------|------|----------|
 | Bash | `bash/` | `~/.bashrc`, `~/.profile`, `~/.bash_logout`（`GIT_CONFIG_GLOBAL` 等は `bash/.bash_env.sh`） |
 | Neovim | `nvim/` | `~/.config/nvim` |
+| Claude Code | `.claude/` | `~/.claude/`（`CLAUDE.md`, `settings.json`, `keybindings.json`, `hooks/`） |
 | tmux | `tmux/` | `~/.config/tmux/tmux.conf` |
 | lazygit | `lazygit/` | `~/.config/lazygit/config.yml` |
 | lazydocker | `lazydocker/` | `~/.config/lazydocker/config.yml` |
@@ -39,18 +40,18 @@ sudo apt install -y \
 |--------|------|
 | **Neovim** 0.11 以上 | エディタ本体（プラグイン管理: lazy.nvim）。`vim.lsp.enable` など 0.11 の API を使用 |
 | **tmux** 3.1 以上 | ターミナル multiplexer（`bind -N` を使用） |
-| **lazygit** | tmux から `G` で起動 |
+| **lazygit** | tmux から `G` で起動（`display-popup` 内に表示） |
 | **gum** | lazygit の `Ctrl-g`（Claude によるコミットメッセージ生成）の選択 UI |
 | **jq** | 上記の候補 JSON の解析、tmux 使用量表示の statusLine スクリプト（apt の `jq` で可） |
 | **Claude Code**（`claude` コマンド） | 上記で `claude -p` により候補を生成（事前にログイン済みであること）。tmux の使用量表示は statusLine 経由で利用 |
 | **eza** | `ls` / `ll` / `la` エイリアス |
 | **curl** | Neovim プラグイン rest.nvim（HTTP クライアント） |
-| **unzip** | [sqls](https://github.com/sqls-server/sqls) バイナリ展開（SQL LSP） |
-| **sqls** | PostgreSQL 向け SQL LSP（Mason ではなく `~/.local/bin` に配置） |
+| **unzip** | [sqls](https://github.com/sqls-server/sqls) バイナリ展開（SQL LSP、任意） |
+| **sqls**（任意） | PostgreSQL 向け SQL LSP のバイナリ。Neovim 側の設定は現在削除済み（後述） |
 | **podman** | OCI コンテナ（TS / C# 向け LSP 用 devcontainer、lazydocker 連携） |
 | **lazydocker** | tmux から `D` で起動（Podman の API 経由） |
 | **sqlmux** | tmux から `S` で起動する TUI SQL クライアント（任意。`~/.local/bin/sqlmux` に配置） |
-| **podman-docker**（任意） | `docker` コマンドを Podman 互換 CLI として使う（`apt install podman-docker`） |
+| **podman-docker**（任意） | `docker` コマンドを Podman 互換 CLI として使う（`apt install podman-docker`）。`bash/.bash_aliases` の `alias docker="podman"` でも `docker` は `podman` に置き換わります |
 | **Docker Compose v2** | Go 版 Compose（`podman compose` 用。apt の Python v1 ではなく GitHub バイナリを推奨） |
 
 ### Podman（rootless）と lazydocker
@@ -84,7 +85,7 @@ podman ps
 podman run --rm docker.io/library/hello-world   # 動作確認
 ```
 
-`docker` コマンド（podman-docker）も同じ Podman バックエンドを使います。  
+`docker` コマンドは `bash/.bash_aliases` で `podman` のエイリアスになっています。  
 `docker compose` は **Podman の `compose` サブコマンド**（外部 Compose バイナリを呼び出す）として動き、`podman compose` と同等です。Docker Desktop の Compose プラグイン（`~/.docker/cli-plugins`）は、いまの `docker`→`podman` ラッパーでは使いません。
 
 `.profile` からは Docker Desktop 向けの `DOCKER_CONFIG` export を削除しています（Podman では不要）。
@@ -123,7 +124,7 @@ cron や CI から Docker API 互換クライアントを使う場合は、自�
 export DOCKER_HOST="unix://${XDG_RUNTIME_DIR}/podman/podman.sock"
 ```
 
-### sqls（SQL Language Server）のインストール
+### sqls（SQL Language Server）のインストール（任意）
 
 Mason の `sqls` パッケージは Go が必要なため、**GitHub のビルド済みバイナリ**を `~/.local/bin` に置きます（`bash/.bash_env.sh` で PATH に含まれます）。
 
@@ -138,8 +139,9 @@ rm -rf "$tmpdir"
 sqls --version
 ```
 
-Neovim から `:echo exepath('sqls')` でパスが表示されれば OK です。  
 バージョン更新時は同手順で `~/.local/bin/sqls` を上書きしてください。
+
+> **注意**: 現在 `nvim/lua/plugins/mason-lspconfig.lua` に `vim.lsp.enable("sqls")` は残っていますが、sqls 用の接続設定（`after/lsp/sqls.lua`、`sqls-config.lua` など）は削除済みです。SQL LSP を使うには設定の復元が必要です（§9 の「SQL LSP」参照）。
 
 ## 2. リポジトリのクローン
 
@@ -194,13 +196,15 @@ source ~/.config/dotfiles/scripts/symlink.sh
 
 - `~/.bashrc`, `~/.profile` などを `bash/` にリンク
 - `~/.config/nvim` を `nvim/` にリンク
+- `~/.claude/` を作成し、`CLAUDE.md` / `settings.json` / `keybindings.json` / `hooks/` を `.claude/` にリンク
 - `~/.config/tmux/tmux.conf` を `tmux/tmux.conf` にリンク（`colors.conf` は `tmux.conf` から source。TPM 等のプラグインマネージャは未使用）
-- `~/.config/tmux/plugins` を `tmux/plugins` にリンク（リポジトリにディレクトリが無い場合は空リンクになります）
 - `~/.config/lazygit/config.yml` をリンク
 - `~/.config/lazydocker/config.yml` をリンク
 - `~/.config/sqlmux/` の `config.toml` / `keymaps.toml` / `themes` / `layouts` をリンク（`connections.toml` はリポジトリ管理外）
 - `~/.config/containers/containers.conf` を `containers/containers.conf` にリンク（Podman / Compose 警告抑制）
 - WSL 利用時: Windows Terminal の `settings.json` をテンプレートから生成
+
+既存の実ファイル・実ディレクトリは置き換えません（リンクのみ作成・更新）。
 
 設定を更新したあと再リンクする場合:
 
@@ -223,7 +227,7 @@ nvim
 
 初回起動時に [lazy.nvim](https://github.com/folke/lazy.nvim) が自動インストールされ、  
 `lazy-lock.json` に記載されたプラグインがダウンロードされます。  
-[mason-tool-installer.nvim](https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim) 経由で **Mason** に `lua_ls`・`stylua` が入ります。Podman コンテナ内で Node.js がある場合は `tailwindcss-language-server` と `vtsls` も追加されます（`sqls` / `oxfmt`・`oxlint` は Mason 対象外。後述）。
+[mason-tool-installer.nvim](https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim) 経由で **Mason** に `lua_ls`・`stylua` が入ります。Podman コンテナ内で Node.js がある場合は `tailwindcss-language-server` と `vtsls`、.NET SDK がある場合は `csharpier` も追加されます（`oxfmt`・`oxlint` は Mason 対象外。後述）。
 
 コンテナ内では `lazy-lock.json` をデータディレクトリにコピーして使い、プラグインの更新チェックは行いません（`config/lazy.lua`）。
 
@@ -275,55 +279,6 @@ Accept: application/json
 
 カーソルをリクエスト行に置き `<leader>rr` で実行すると、下に水平分割された結果ウィンドウにステータス・統計・ body が表示されます。
 
-### SQL LSP（sqls + blink.cmp）
-
-PostgreSQL 向けに [sqls](https://github.com/sqls-server/sqls) を LSP として使い、[blink.cmp](https://github.com/saghen/blink.cmp) で補完します。  
-**DB 接続情報は dotfiles に書かず**、プロジェクト直下の `.lazysql.toml` から読み込みます。
-
-| 要件 | 内容 |
-|------|------|
-| バイナリ | `~/.local/bin/sqls`（Mason 非使用） |
-| ワークスペース | バッファから上方向に `.lazysql.toml` があるディレクトリが root（`after/lsp/sqls.lua` の `root_markers`） |
-| 補完 | blink.cmp の LSP ソース（`mason-lspconfig` で capabilities 付与） |
-
-#### 設定ファイルの役割
-
-| ファイル | 役割 |
-|----------|------|
-| `nvim/after/lsp/sqls.lua` | プロジェクト root ごとに `sqls -config …` で起動 |
-| `nvim/lua/config/databaseurl.lua` | `.lazysql.toml` の最初の `postgres` `[[database]]` の `URL` を sqls 接続形式に変換 |
-| `nvim/lua/config/sqls-config.lua` | 接続 YAML を `stdpath("data")/sqls/<hash>/config.yml` に生成 |
-| `nvim/lua/plugins/mason-lspconfig.lua` | `vim.lsp.enable("sqls")`（Mason 未インストールのため手動 enable） |
-
-生成された sqls 用 config の例: `~/.local/share/nvim/sqls/*/config.yml`
-
-#### プロジェクト側の `.lazysql.toml`
-
-ルートに `.lazysql.toml` を置き、**上から最初の** `Provider = "postgres"` の `[[database]]` の `URL` を sqls が使います。sqlmux（tmux プレフィックス + `S`）はこのファイルを読まず、接続は `~/.config/sqlmux/connections.toml` で別管理のため、両者の接続先は手動で揃えてください。
-
-```toml
-[[database]]
-Name = "Local development"
-Provider = "postgres"
-URL = "postgres://user:password@localhost:5432/db?sslmode=disable"
-```
-
-| 項目 | 内容 |
-|------|------|
-| URL 形式 | `postgres://` または `pg://`（user・DB 名・host は URL から取得） |
-| `sslmode` | query の `?sslmode=…`（省略時は `disable`） |
-| `${env:VAR}` | URL 内の環境変数参照に対応（Neovim 起動時の `os.getenv`） |
-
-接続 URL にパスワードを含める場合は git 管理外にするか、`.gitignore` に `.lazysql.toml` を載せる運用を推奨します。
-
-#### 使い方
-
-1. `.lazysql.toml` があるプロジェクト配下の `.sql` を Neovim で開く（例: `migrations/foo.sql`）
-2. `:LspInfo` または `:lua vim.print(vim.inspect(vim.lsp.get_clients({ bufnr = 0 })))` で `sqls` が attach しているか確認
-3. Insert モードでテーブル名などを入力し、blink.cmp の候補を確認（PostgreSQL が起動・接続可能であること）
-
-`.lazysql.toml` のない場所の `.sql` では LSP は attach しません。接続が取れない場合は `[sqls]` の WARN が出て、補完は空の connections で起動します。
-
 ### LSP / Formatter / Lint（Podman コンテナ）
 
 TypeScript / C# 向けの LSP・フォーマッタ・Lint は、**Node.js と .NET SDK を Podman（OCI）コンテナ内に置き、Neovim もコンテナ内で使う**前提で設定しています。  
@@ -343,19 +298,18 @@ Bash の `[container]` 表示と keychain スキップは **`/run/.containerenv`
 |------|------|
 | WSL ホスト | TS/C# 向けプラグインは読み込まない（`cond` で無効）。Mason は `lua_ls` / `stylua` のみ |
 | Podman コンテナ（Node.js あり） | `vtsls`（mason-lspconfig で自動有効化）、`tailwindcss-language-server`、Vite+ 同梱の `oxfmt` / `oxlint`（`nvim/lua/config/viteplus-oxc.lua`） |
-| Podman コンテナ（.NET SDK あり） | [easy-dotnet.nvim](https://github.com/GustavEikaas/easy-dotnet.nvim)（LSP 有効）、[csharp-explorer.nvim](https://github.com/dtrh95/csharp-explorer.nvim)、`dotnet format` |
+| Podman コンテナ（.NET SDK あり） | [easy-dotnet.nvim](https://github.com/GustavEikaas/easy-dotnet.nvim)（LSP 有効）、`csharpier`（保存時整形） |
 
 #### ツール一覧
 
 | 種類 | ツール | Neovim 連携 | バイナリの所在 |
 |------|--------|-------------|----------------|
-| LSP | SQL（PostgreSQL） | sqls + blink.cmp | `~/.local/bin/sqls`（ホスト WSL で可） |
 | LSP | TypeScript | vtsls（`nvim/after/lsp/vtsls.lua`、mason-lspconfig で自動有効化） | コンテナ内 Node.js（Mason が vtsls を導入） |
 | LSP | C# | easy-dotnet.nvim（内蔵 LSP） | コンテナ内 .NET SDK |
 | Formatter | Lua | conform.nvim + `stylua` | Mason |
 | Formatter | JS/TS/JSON 等 | conform.nvim + `oxfmt` | `node_modules/vite-plus/node_modules/.bin/oxfmt` |
 | Linter | JS/TS | nvim-lint + `oxlint` | `node_modules/vite-plus/node_modules/.bin/oxlint` |
-| Formatter | C# | conform.nvim + `dotnet format --include`（`.sln` / `.slnx` / `.csproj` のあるディレクトリで実行） | SDK 同梱 |
+| Formatter | C# | conform.nvim + `csharpier`（`nvim/lua/plugins/conform.lua`） | Mason（.NET SDK がある環境のみ） |
 | Mason LSP | Tailwind CSS / vtsls | mason-lspconfig（自動 enable） | Mason（コンテナ + Node.js 時のみ ensure） |
 
 JS/TS の `oxfmt` / `oxlint` は **Mason では入れません**。プロジェクトに `vite-plus` が `node_modules` にあり、`vite.config.ts` または `package.json` を root として解決できるときだけ conform / nvim-lint が動きます。  
@@ -373,8 +327,8 @@ JS/TS の `oxfmt` / `oxlint` は **Mason では入れません**。プロジェ�
 
 **C# 向け**
 
-- .NET SDK（`dotnet format` および easy-dotnet の LSP）
-- `.sln` / `.slnx` / `.csproj` が存在するディレクトリ（format の cwd）
+- .NET SDK（easy-dotnet の LSP と csharpier の実行に必要）
+- `.sln` / `.slnx` / `.csproj` が存在するプロジェクト
 
 #### ホスト側の挙動
 
@@ -385,21 +339,22 @@ TS/JS をコンテナ外で開いた場合、format / lint は条件を満たさ
 
 ```vim
 :checkhealth        " 起動時エラーがないか
-:Mason              " lua_ls, stylua, vtsls, tailwindcss-language-server（Node あり時）など
+:Mason              " lua_ls, stylua, vtsls, tailwindcss-language-server, csharpier（Node / .NET あり時）など
 :LspInfo            " TS → vtsls / C# → easy-dotnet LSP
-:ConformInfo        " oxfmt（Vite+ プロジェクト）, dotnet_format が available か
+:ConformInfo        " oxfmt（Vite+ プロジェクト）, csharpier が available か
 ```
 
 #### その他の Neovim 挙動（dotfiles 側）
 
 | 機能 | 設定 |
 |------|------|
-| クリップボード | tmux 内は OSC52 + `unnamedplus`（tmux の `allow-passthrough`）、WSL 単体は `clip.exe` / PowerShell `Get-Clipboard`（`nvim/lua/config/clipoard.lua`） |
+| クリップボード | tmux 内は OSC52 + `unnamedplus`（tmux の `allow-passthrough`）、WSL 単体は `clip.exe` / PowerShell `Get-Clipboard`（`nvim/lua/config/clipboard.lua`） |
 | 保存時フォーマット | `BufWritePre` で conform.nvim が整形。リントエラーのあるバッファは整形をスキップして警告（`nvim/lua/plugins/conform.lua`） |
 | IME 自動オフ | 挿入・置換モード以外へ切り替えたとき `scripts/zenhan-off.sh` を実行（`nvim/lua/config/zenhan.lua`。zenhan 配置時） |
 | Telescope | `bin` / `obj` を常に検索対象から除外（`nvim/lua/plugins/telescope.lua`） |
-| スワップファイル | `CONTAINER_NAME` ごとに `stdpath("state")/swap/<segment>/`（`config/swap.lua`） |
+| スワップファイル | 無効（`nvim/lua/config/options.lua` で `swapfile = false`） |
 | フォーカス喪失時 | UI を dim（`config/focus-dim.lua`、NvimTree の背景も同期） |
+| VSCode-neovim | VSCode 上で開いた場合は一部のプラグインと設定を読み込まない（`nvim/lua/config/vscode-overrides.lua` は vscode.nvim 用の色上書き） |
 
 ### Markdown プレビュー（mdkite）
 
@@ -429,15 +384,15 @@ TPM 等のプラグインマネージャは使わず、`tmux.conf` と `colors.c
 | 操作 | キー |
 |------|------|
 | ペイン移動 | `Ctrl-h` / `Ctrl-j` / `Ctrl-k` / `Ctrl-l`（ウィンドウ最大化中は無効） |
-| 垂直分割 | プレフィックス + `V` |
-| 水平分割 | プレフィックス + `H` |
+| 垂直分割 | プレフィックス + `V`（コンテナ内で開いたペインでは、同じコンテナ内に分割） |
+| 水平分割 | プレフィックス + `H`（同上） |
 | ペインリサイズ | プレフィックス + `h` / `j` / `k` / `l` |
-| lazygit | プレフィックス + `G` |
+| lazygit | プレフィックス + `G`（`display-popup` で表示） |
 | lazydocker | プレフィックス + `D`（Podman 上のコンテナ。要 `DOCKER_HOST`） |
 | sqlmux | プレフィックス + `S`（現在のペインの cwd で新規ウィンドウ。`layouts/empty.toml` で起動し、終了時にウィンドウを閉じる） |
 | ブラウザで `http://localhost:3000` を開く（WSL） | プレフィックス + `F` |
 | ブラウザで `http://localhost:8080` を開く（WSL） | プレフィックス + `B` |
-| dev セッション終了 | プレフィックス + `Q`（`:wqa` → セッション kill → swap 整理。下記） |
+| dev セッション終了 | プレフィックス + `Q`（nvim に `:qa` → セッション kill。下記） |
 | 設定再読み込み | プレフィックス + `r` |
 
 コピーモードは vi キー。選択後 `y` で Windows クリップボード（`clip.exe`）へコピーします（WSL 想定）。  
@@ -448,7 +403,7 @@ TPM 等のプラグインマネージャは使わず、`tmux.conf` と `colors.c
 ステータスバー右側に、Claude Code の 5 時間枠・7 日枠の使用率を表示します（`scripts/claude-usage.sh`、色は 80% で黄、95% で赤）。  
 数値は Claude Code の statusLine から `scripts/claude-statusline.sh` が `${XDG_CACHE_HOME:-$HOME/.cache}/claude-usage` に書き出すキャッシュを読んでいます。キャッシュが 6 時間より古い場合は表示しません。
 
-表示させるには、`~/.claude/settings.json`（`symlink.sh` では配置されない）に次を設定してください。
+`.claude/settings.json` に設定済みで、`symlink.sh` により `~/.claude/settings.json` にリンクされます。設定内容は次のとおりです。
 
 ```json
 "statusLine": {
@@ -463,9 +418,10 @@ TPM 等のプラグインマネージャは使わず、`tmux.conf` と `colors.c
 
 `scripts/nvim-dev-session-kill.sh` は、Compose ベースの dev tmux セッション向けです。
 
-1. `frontend` / `backend` ウィンドウのペイン 1 に `:wqa` を送る  
-2. コンテナ内の nvim PID を記録してから tmux セッションを kill  
-3. 終了した nvim の swap のみ `XDG_STATE_HOME/nvim/swap/<frontend|backend>/` から削除  
+1. 各 nvim ペインに `:qa` を送信（未保存の変更があれば終了せず、セッションを残します）
+2. nvim 終了後、ペイン内に残った子プロセス（LSP など）に SIGTERM
+3. compose 環境（`DEV_COMPOSE_ROOT` に `compose.yaml`）がある場合、`frontend` / `backend` コンテナ内の `claude` を停止
+4. tmux セッションを kill
 
 前提: グローバル tmux 環境変数 `DEV_COMPOSE_ROOT` に `compose.yaml` があるプロジェクト root、`docker compose`（Podman 互換）が使えること。手動実行: `~/.config/dotfiles/scripts/nvim-dev-session-kill.sh '<session-name>'`.
 
@@ -490,6 +446,14 @@ WSL ディストリビューション名が `Ubuntu-24.04` 以外の場合は、
 `~/.ssh/id_rsa` または `~/.ssh/id_ed25519` を配置してください。  
 Podman コンテナ内（`/run/.containerenv`）では keychain は実行しません。
 
+### SQL LSP（sqls）について（現状: 設定削除済み）
+
+以前は `sqls` + blink.cmp で PostgreSQL 向けの補完を行う設定（`.lazysql.toml` を読む `databaseurl.lua`、`sqls-config.lua`、`after/lsp/sqls.lua`）がありましたが、現在はリポジトリから削除されています。
+
+- `nvim/lua/plugins/mason-lspconfig.lua` の `vim.lsp.enable("sqls")` は残っています（接続設定がないため、有効にしても機能しません）
+- 補完を使う場合は、設定の復元（または上記行の削除）が必要です
+- sqlmux（tmux プレフィックス + `S`）は `~/.config/sqlmux/connections.toml` で接続を管理しており、Neovim の SQL LSP とは独立しています
+
 ### zenhan（日本語 IME 自動オフ）
 
 Neovim / tmux のペイン移動時に IME をオフにする場合、Windows 側に zenhan を配置します（`WIN_USER` は `bash/.bash_user.sh` と同じパス）。
@@ -510,7 +474,7 @@ zenhan が無くても他の設定は問題なく動作します。
 対話シェル以外も含め `.bashrc` より先に読み込まれ、次を設定します。
 
 - `EDITOR` / `VISUAL` / `SQL_EDITOR`（すべて `nvim`）
-- `LANG` / `LC_ALL`（`ja_JP.utf8`）
+- `LANG` / `LC_ALL`（`C.utf8`）
 - XDG ベースディレクトリ（`XDG_CONFIG_HOME` など）と `LESSHISTFILE`
 - `~/.local/bin` を PATH の先頭へ追加
 - `GIT_CONFIG_GLOBAL`（`git/config` を指す）
@@ -522,7 +486,7 @@ zenhan が無くても他の設定は問題なく動作します。
 |------|------|
 | `ls` / `ll` / `la` | eza による一覧（アイコン・ディレクトリ優先・git 状態表示） |
 | `lt` / `lta [depth]` | eza でツリー表示 |
-| `tmux` | `-f ~/.config/dotfiles/tmux/tmux.conf` を指定して起動 |
+| `docker` | `podman` のエイリアス |
 | `updatesymlink` | `scripts/symlink.sh` を再実行 |
 | `dot` | `~/.config/dotfiles` へ移動 |
 | `apps [-n] <project>` | `~/apps/<project>` へ移動し、`dev.sh` があれば実行（`-n` は移動のみ）。引数なしで `~/apps` へ移動 |
@@ -549,15 +513,15 @@ WSL の Windows 連携が有効である必要があります。
 
 - [ ] `echo $GIT_CONFIG_GLOBAL` が `~/.config/dotfiles/git/config` を指している
 - [ ] `ls -l ~/.config/nvim` が dotfiles へのシンボリックリンクになっている
+- [ ] `ls -l ~/.claude/CLAUDE.md` が dotfiles の `.claude/CLAUDE.md` を指している
 - [ ] `git config user.name` / `git config user.email` が期待どおり
 - [ ] `nvim --version` が 0.11 以上で、`nvim` がエラーなく起動し、プラグインが読み込まれる
 - [ ] `curl --version` が表示され、`.http` ファイルで `<leader>rr` がリクエストを実行できる
 - [ ] `.http` を開いたときにハイライトがあり、`:Rest run` / `<leader>rr` で結果ペインが開く
-- [ ] `exepath('sqls')` が `~/.local/bin/sqls` を指す
-- [ ] `.lazysql.toml` 付きプロジェクトの `.sql` で `:LspInfo` に `sqls` が表示される
 - [ ] （コンテナ内）`:Mason` で `lua_ls` / `stylua` などが Installed になっている
 - [ ] （コンテナ内・Vite+ プロジェクト）`:ConformInfo` で `oxfmt` が available、保存時に oxlint 診断が付く
 - [ ] （コンテナ内）TS / C# ファイルで `:LspInfo` に vtsls / easy-dotnet LSP が表示される
+- [ ] （コンテナ内・.NET SDK あり）`:ConformInfo` で `csharpier` が available
 - [ ] `tmux -V` が 3.1 以上で、`tmux` が起動し、プレフィックス + `r` で設定が再読み込みできる
 - [ ] `lazygit` が tmux プレフィックス + `G` またはコマンドラインから起動できる
 - [ ] lazygit で `Ctrl-g` を押すと、ステージ済みの差分があるときにコミットメッセージ候補が表示される（`gum` / `jq` / `claude` が利用可能）
@@ -590,6 +554,7 @@ nvim
 
 ```
 dotfiles/
+├── .claude/           # Claude Code 設定（CLAUDE.md, settings.json, keybindings.json, hooks/）
 ├── bash/              # Bash 設定（.bash_env.sh, .bash_user.sh, .bash_aliases など）
 ├── git/               # Git 共通設定（config.local はローカルのみ）
 ├── lazygit/           # lazygit 設定（generate-commit-msg.sh 含む）
@@ -597,11 +562,12 @@ dotfiles/
 ├── sqlmux/            # sqlmux 設定（config.toml, keymaps.toml, themes/, layouts/）
 ├── containers/        # Podman containers.conf（compose 警告抑制など）
 ├── nvim/              # Neovim 設定（lazy.nvim）
-│   ├── after/lsp/     # LSP サーバー別設定（sqls.lua, vtsls.lua, lua_ls.lua など）
+│   ├── after/lsp/     # LSP サーバー別設定（vtsls.lua, lua_ls.lua など）
 │   └── lua/
-│       ├── config/    # キーマップ、clipboard / swap / zenhan / viteplus-oxc / focus-dim など
-│       └── plugins/   # プラグイン spec（easy-dotnet, csharp-explorer, rest-nvim など）
-├── scripts/           # symlink.sh, zenhan-off.sh, nvim-dev-session-kill.sh, claude-statusline.sh, claude-usage.sh
+│       ├── config/    # キーマップ、clipboard / zenhan / viteplus-oxc / focus-dim など
+│       └── plugins/   # プラグイン spec（easy-dotnet, rest-nvim, mdkite など）
+├── scripts/           # symlink.sh, zenhan-off.sh, lazygit-launch.sh, sqlmux-launch.sh, tmux-split.sh,
+│                      # nvim-dev-session-kill.sh, claude-statusline.sh, claude-usage.sh
 ├── terminal/          # Windows Terminal テンプレート
 └── tmux/
     ├── colors.conf    # カラーパレット（tmux.conf から source）
