@@ -44,30 +44,23 @@ git:
   autoFetch: true
 os:
   editPreset: nvim
-  copyToClipboardCmd: >
+  copyToClipboardCmd: |
     if [[ -n "$TMUX" ]]; then
-
-      printf "\033Ptmux;\033\033]52;c;$(printf {{text}} | base64 -w 0)\a\033\\" > /dev/tty
+      printf "\033Ptmux;\033\033]52;c;$(printf '%s' {{text}} | base64 -w 0)\a\033\\" > /dev/tty
     elif command -v clip.exe >/dev/null 2>&1; then
-
-      printf {{text}} | clip.exe
+      printf '%s' {{text}} | clip.exe
     else
-
-      printf "\033]52;c;$(printf {{text}} | base64 -w 0)\a" > /dev/tty
+      printf "\033]52;c;$(printf '%s' {{text}} | base64 -w 0)\a" > /dev/tty
     fi
 
-  readFromClipboardCmd: >
+  readFromClipboardCmd: |
     if command -v powershell.exe >/dev/null 2>&1; then
-
       powershell.exe -NoProfile -Command 'Get-Clipboard -Raw'
     elif command -v xclip >/dev/null 2>&1; then
-
       xclip -o -selection clipboard
     elif command -v wl-paste >/dev/null 2>&1; then
-
       wl-paste --no-newline
     else
-
       exit 1
     fi
 
