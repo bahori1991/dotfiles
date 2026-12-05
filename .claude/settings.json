@@ -23,8 +23,10 @@
       "Read(id_rsa)",
       "Read(id_ed25519)",
       "Read(**/*token*)",
+      "Read(~/.ssh/**)",
       "Edit(**/.env*)",
-      "Edit(**/secrets/**)"
+      "Edit(**/secrets/**)",
+      "Edit(~/.ssh/**)"
     ],
     "ask": [
       "Bash(rm *)",
@@ -70,6 +72,9 @@
   "modelSettings": {
     "claude-haiku-5-5": {
       "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
     }
   },
   "askUserQuestionTimeout": "never",
