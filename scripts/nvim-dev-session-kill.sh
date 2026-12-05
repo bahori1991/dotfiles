@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# =====================================================================================================
+# TITLE: nvim-dev-session-kill.sh
+# ABOUT: Quit nvim in the tmux session, stop claude in the compose containers, then kill the session
+# USAGE: nvim-dev-session-kill.sh <tmux-session> [compose-root]
+# =====================================================================================================
+
 SESSION="${1:-}"
 ROOT="${2:-}"
 
@@ -33,7 +39,6 @@ descendants() {
   done
 }
 
-# --- 1) :qa on nvim panes (docker-dev.sh: pane started with "podman exec -it csharp_tutorial-dev-1 nvim"), wait for them to exit ---
 pane_alive() {
   [[ "$(tmux display-message -p -t "$1" '#{pane_dead}' 2>/dev/null)" == 0 ]]
 }
@@ -75,5 +80,5 @@ for svc in frontend backend; do
   "${COMPOSE[@]}" exec -T "$svc" pkill -TERM -x claude 2>/dev/null || true
 done
 
-# --- 4) KIll tmux session
+# --- 4) Kill tmux session
 tmux kill-session -t "$SESSION" || true
