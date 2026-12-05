@@ -52,13 +52,13 @@ end
 
 return {
   "akinsho/bufferline.nvim",
-  cond = not vim.g.vscode,
   event = "VeryLazy",
   dependencies = {
     "nvim-tree/nvim-web-devicons",
   },
   init = function()
     vim.api.nvim_create_autocmd("BufAdd", {
+      group = vim.api.nvim_create_augroup("BufferlineTrim", { clear = true }),
       callback = function()
         vim.schedule(trim_buffers)
       end,
@@ -88,25 +88,20 @@ return {
       middle_mouse_command = false,
       right_mouse_command = false,
       offsets = {
-        { filetype = "NvimTree", text = "", separator = true },
-        { filetype = "csharpexplorer", text = "", separator = true },
-      },
-    },
-    highlights = {
-      buffer_selected = {
-        italic = false,
-        bg = "#1f1f1f",
-      },
-      indicator_selected = {
-        bg = "#1f1f1f",
-      },
-      background = {
-        fg = "#808080",
-        bg = "#353535",
+        { filetype = "NvimTree", text = "", text_align = "left", separator = true },
       },
     },
   },
   config = function(_, opts)
+    local c = require("vscode.colors").get_colors()
+    opts.highlights = {
+      buffer_selected = { italic = false, bg = c.d_black_10 },
+      indicator_selected = { bg = c.d_black_10 },
+      background = { fg = c.d_gray_120, bg = c.d_gray_20 },
+      duplicate_selected = { fg = c.d_white_10, bg = c.d_black_10, italic = false },
+      duplicate_visible = { fg = c.d_gray_120, italic = false },
+      duplicate = { fg = c.d_gray_120, bg = c.d_gray_20, italic = false },
+    }
     require("bufferline").setup(opts)
     local function update_tabline(args)
       if vim.bo[args.buf].buftype ~= "" then
@@ -118,6 +113,7 @@ return {
       vim.o.showtabline = empty and 0 or 2
     end
     vim.api.nvim_create_autocmd({ "BufEnter", "FileType" }, {
+      group = vim.api.nvim_create_augroup("BufferlineTabline", { clear = true }),
       callback = update_tabline,
     })
     update_tabline({ buf = vim.api.nvim_get_current_buf() })
