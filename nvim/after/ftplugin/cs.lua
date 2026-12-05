@@ -3,6 +3,10 @@
 -- ABOUT: C# (Allman style): <CR> between "{}" moves "{" onto its own line
 -- =====================================================================================================
 
+if vim.g.vscode then
+  return
+end
+
 vim.keymap.set("i", "<CR>", function()
   local row, col = unpack(vim.api.nvim_win_get_cursor(0))
   local line = vim.api.nvim_get_current_line()
