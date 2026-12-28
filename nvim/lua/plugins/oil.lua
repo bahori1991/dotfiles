@@ -5,7 +5,7 @@
 -- =====================================================================================================
 
 local show_build_dirs = false
-local build_dirs = { bin = true, obj = true }
+local build_dirs = { bin = true, obj = true, node_modules = true, ["pnpm-lock.yaml"] = true }
 
 return {
   "stevearc/oil.nvim",
@@ -20,6 +20,12 @@ return {
       is_always_hidden = function(name)
         return not show_build_dirs and build_dirs[name] == true
       end,
+      natural_order = "fast",
+      case_insensitive = false,
+      sort = {
+        { "type", "asc" },
+        { "name", "asc" },
+      },
     },
     use_default_keymaps = false,
     keymaps = {
