@@ -41,9 +41,16 @@ return {
     {
       "<leader>fd",
       function()
-        require("telescope.builtin").diagnostics()
+        require("telescope.builtin").diagnostics({ bufnr = 0 })
       end,
-      desc = "Diagnostics (Telescope)",
+      desc = "Current File Diagnostics (Telescope)",
+    },
+    {
+      "<leader>fD",
+      function()
+        require("config.workspace-diagnostics").run()
+      end,
+      desc = "Workspace Diagnostics (LSP-aware -> Telescope)",
     },
     {
       "<leader>fs",
