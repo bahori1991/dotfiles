@@ -32,7 +32,8 @@ function M.fix_missing_semicolons(bufnr)
     end
 
     -- Diagnostics can be stale (the buffer changed since the last LSP publish), so skip positions that no longer exist
-    if row >= 0 and col <= #lines[row + 1] then
+    local line = lines[row + 1]
+    if line and row >= 0 and col <= #line and line:match("[%w%)%]\"']%s*$") then
       vim.api.nvim_buf_set_text(bufnr, row, col, row, col, { ";" })
     end
   end
