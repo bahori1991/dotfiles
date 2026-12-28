@@ -16,6 +16,9 @@ return {
   cond = env.dotnet_lsp_available,
   opts = {
     picker = "telescope",
+    auto_bootstrap_namespace = {
+      type = "file_scoped",
+    },
     lsp = {
       enabled = true,
       auto_refresh_codelens = false,
