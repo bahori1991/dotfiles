@@ -44,6 +44,7 @@ function M.build_group_overrides(c)
     Folded = { bg = c.d_black_10, fg = c.d_gray_70 },
     VirtColumn = { fg = c.d_blue_60 },
     ["@Comment"] = { fg = c.d_green_40, bg = "NONE" },
+    ["@variable"] = { fg = c.d_blue_110, bg = "NONE" },
 
     Directory = { bg = "NONE", fg = c.d_blue_60 },
     OilDir = { bg = "NONE", fg = c.d_blue_60 },
