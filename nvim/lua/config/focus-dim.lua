@@ -95,9 +95,10 @@ end
 local function set_tree_hl(focused)
   local c = require("vscode.colors").get_colors()
   local bg = focused and c.d_black_10 or c.d_gray_20
-  -- default = true: only fills groups that have no definition yet (kept out of the shared table on purpose)
   for _, group in ipairs(tree_bg_sync) do
-    vim.api.nvim_set_hl(0, group, { bg = bg, default = true })
+    local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+    hl.bg = bg
+    vim.api.nvim_set_hl(0, group, hl)
   end
 end
 
