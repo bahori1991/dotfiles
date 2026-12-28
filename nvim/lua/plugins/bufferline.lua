@@ -4,7 +4,8 @@
 -- LINKS: https://github.com/akinsho/bufferline.nvim
 -- =====================================================================================================
 
-local MAX_BUFFERS = 5
+local MAX_BUFFERS = 3
+local saved_views = {}
 
 -- Close the oldest unmodified buffers
 local function trim_buffers()
@@ -57,6 +58,29 @@ return {
     "nvim-tree/nvim-web-devicons",
   },
   init = function()
+    -- Remember cursor line and scroll position per buffer;
+    local view_group = vim.api.nvim_create_augroup("BufferViewMemory", { clear = true })
+    vim.api.nvim_create_autocmd("BufLeave", {
+      group = view_group,
+      callback = function(args)
+        if vim.bo[args.buf].buftype == "" then
+          saved_views[args.buf] = vim.fn.winsaveview()
+        end
+      end,
+    })
+    vim.api.nvim_create_autocmd("BufEnter", {
+      group = view_group,
+      callback = function(args)
+        local view = saved_views[args.buf]
+        if view then
+          vim.schedule(function()
+            if vim.api.nvim_get_current_buf() == args.buf then
+              vim.fn.winrestview(view)
+            end
+          end)
+        end
+      end,
+    })
     vim.api.nvim_create_autocmd("BufAdd", {
       group = vim.api.nvim_create_augroup("BufferlineTrim", { clear = true }),
       callback = function()
@@ -70,8 +94,6 @@ return {
     { "<leader>t1", "<cmd>BufferLineGoToBuffer 1<cr>", desc = "Move to buffer 1 (bufferline)" },
     { "<leader>t2", "<cmd>BufferLineGoToBuffer 2<cr>", desc = "Move to buffer 2 (bufferline)" },
     { "<leader>t3", "<cmd>BufferLineGoToBuffer 3<cr>", desc = "Move to buffer 3 (bufferline)" },
-    { "<leader>t4", "<cmd>BufferLineGoToBuffer 4<cr>", desc = "Move to buffer 4 (bufferline)" },
-    { "<leader>t5", "<cmd>BufferLineGoToBuffer 5<cr>", desc = "Move to buffer 5 (bufferline)" },
     { "<leader>tP", "<cmd>BufferLineMovePrev<cr>", desc = "Move buffer left (bufferline)" },
     { "<leader>tN", "<cmd>BufferLineMoveNext<cr>", desc = "Move buffer right (bufferline)" },
     { "<leader>tc", close_current, desc = "Close buffer (bufferline)" },
@@ -98,6 +120,7 @@ return {
       buffer_selected = { italic = false, bg = c.d_black_10 },
       indicator_selected = { bg = c.d_black_10 },
       background = { fg = c.d_gray_120, bg = c.d_gray_20 },
+      modified_visible = { bg = c.d_gray_20 },
       duplicate_selected = { fg = c.d_white_10, bg = c.d_black_10, italic = false },
       duplicate_visible = { fg = c.d_gray_120, italic = false },
       duplicate = { fg = c.d_gray_120, bg = c.d_gray_20, italic = false },
