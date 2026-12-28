@@ -6,23 +6,28 @@
 
 local MAX_BUFFERS = 3
 local saved_views = {}
+local last_used = {}
+local use_seq = 0
+local visible = {}
 
--- Close the oldest unmodified buffers
-local function trim_buffers()
-  local cur = vim.api.nvim_get_current_buf()
-  local bufs = vim.tbl_filter(function(b)
-    return vim.bo[b].buflisted and vim.bo[b].buftype == ""
-  end, vim.api.nvim_list_bufs())
-  local over = #bufs - MAX_BUFFERS
-  for _, b in ipairs(bufs) do
-    if over <= 0 then
-      break
+local function is_tab_buffer(b)
+  return vim.api.nvim_buf_is_valid(b) and vim.bo[b].buflisted and vim.bo[b].buftype == ""
+end
+
+local function refresh_visible()
+  local bufs = vim.tbl_filter(is_tab_buffer, vim.api.nvim_list_bufs())
+  table.sort(bufs, function(a, b)
+    local ua, ub = last_used[a] or 0, last_used[b] or 0
+    if ua ~= ub then
+      return ua > ub
     end
-    if b ~= cur and not vim.bo[b].modified then
-      vim.api.nvim_buf_delete(b, {})
-      over = over - 1
-    end
+    return a > b
+  end)
+  visible = {}
+  for i = 1, math.min(MAX_BUFFERS, #bufs) do
+    visible[bufs[i]] = true
   end
+  vim.cmd.redrawtabline()
 end
 
 -- Close the current buffer and show the prev listed one (else next one)
@@ -81,10 +86,21 @@ return {
         end
       end,
     })
-    vim.api.nvim_create_autocmd("BufAdd", {
-      group = vim.api.nvim_create_augroup("BufferlineTrim", { clear = true }),
+    local visible_group = vim.api.nvim_create_augroup("BufferlineVisible", { clear = true })
+    vim.api.nvim_create_autocmd("BufEnter", {
+      group = visible_group,
+      callback = function(args)
+        if is_tab_buffer(args.buf) then
+          use_seq = use_seq + 1
+          last_used[args.buf] = use_seq
+        end
+        vim.schedule(refresh_visible)
+      end,
+    })
+    vim.api.nvim_create_autocmd({ "BufAdd", "BufDelete" }, {
+      group = visible_group,
       callback = function()
-        vim.schedule(trim_buffers)
+        vim.schedule(refresh_visible)
       end,
     })
   end,
@@ -103,6 +119,11 @@ return {
     options = {
       mode = "buffers",
       auto_toggle_bufferline = false,
+      tab_size = 24,
+      max_name_length = 24,
+      custom_filter = function(buf)
+        return visible[buf] == true
+      end,
       separator_style = { "", "" },
       show_buffer_close_icons = false,
       show_close_icon = false,
@@ -140,5 +161,8 @@ return {
       callback = update_tabline,
     })
     update_tabline({ buf = vim.api.nvim_get_current_buf() })
+    use_seq = use_seq + 1
+    last_used[vim.api.nvim_get_current_buf()] = use_seq
+    refresh_visible()
   end,
 }
