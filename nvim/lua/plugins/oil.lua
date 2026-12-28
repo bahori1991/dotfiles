@@ -13,6 +13,10 @@ return {
   dependencies = {
     { "nvim-tree/nvim-web-devicons" },
   },
+  config = function(_, opts)
+    require("oil").setup(opts)
+    require("config.oil-csharp-namespace").setup()
+  end,
   opts = {
     default_file_explorer = false,
     view_options = {
