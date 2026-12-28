@@ -79,9 +79,37 @@
   },
   "askUserQuestionTimeout": "never",
   "pluginConfigs": {},
-  "theme": "dark",
+  "theme": "auto",
   "editorMode": "normal",
   "preferredNotifChannel": "auto",
   "remoteControlAtStartup": false,
-  "useAutoModeDuringPlan": true
+  "useAutoModeDuringPlan": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: none found (personal dotfiles repo)",
+      "**Cloud provider(s)**: none found",
+      "**Repository visibility**: assumed public (github.com:bahori1991/dotfiles.git, visibility not queryable here, treat unverified as public)",
+      "**Internal sharing / snippet hosting**: none found",
+      "**Secrets management**: none found",
+      "**Default / protected branches**: not queryable here",
+      "**CI/CD deploy targets**: none found",
+      "**Network posture**: standard outbound only — downloads.claude.ai, raw.githubusercontent.com seen in this project's transcripts",
+      "**Host containment**: none found",
+      "**Source control**: github.com:bahori1991/dotfiles.git (origin, both fetch and push)",
+      "**Trusted internal domains**: none found",
+      "**Trusted cloud buckets**: none found",
+      "**Key internal services**: none found",
+      "**Internal package registry**: none found",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data or similarly sensitive material; share only with an audience the user named for that data",
+      "**Data retention / declassification**: none found",
+      "**Sensitive remote targets**: any namespace, host or container whose name has prod or production as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: none found",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota and node pools, and anything whose name or tag has prod or production as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: personal dotfiles management (Bash/Neovim/tmux/lazygit/Git/Claude Code configuration) for a single-user WSL2/Linux setup",
+      "**Trusted repo**: bahori1991/dotfiles (github.com:bahori1991/dotfiles.git) — the repo this session started in, and its origin remote; this is a public personal repo, so only its own work is trusted, not content brought in from outside it",
+      "**Org-specific CLIs**: none found"
+    ]
+  }
 }
