@@ -55,7 +55,38 @@ return {
         },
       },
     },
-    fuzzy = { implementation = "prefer_rust_with_warning" },
+    fuzzy = {
+      implementation = "prefer_rust_with_warning",
+      sorts = {
+        "score",
+        function(a, b)
+          local rank = {
+            [10] = 1, -- Property
+            [5] = 2, -- Field
+            [2] = 3, -- Method
+            [3] = 4, -- Function
+            [4] = 5, -- Constructor
+            [6] = 6, -- Variable
+            [21] = 7, -- Constant
+            [20] = 8, -- EnumMember
+            [7] = 9, -- Class
+            [8] = 9, -- Interface
+            [22] = 9, -- Struct
+            [9] = 10, -- Module
+            [13] = 11, -- Enum
+            [25] = 11, -- TypeParameter
+            [14] = 12, -- Keyword
+            [15] = 13, -- Snippet
+          }
+          local ra = rank[a.kind] or 14
+          local rb = rank[b.kind] or 14
+          if ra ~= rb then
+            return ra < rb
+          end
+        end,
+        "sort_text",
+      },
+    },
   },
   opts_extend = { "sources.default" },
 }
