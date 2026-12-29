@@ -22,6 +22,7 @@ return {
   { import = "plugins.lualine" },
   { import = "plugins.bufferline" },
   { import = "plugins.nvim-scrollbar" },
+  { import = "plugins.gitsigns" },
   { import = "plugins.nvim-notify" },
   { import = "plugins.noice" },
   { import = "plugins.which-key" },
