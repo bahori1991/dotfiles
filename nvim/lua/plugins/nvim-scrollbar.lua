@@ -8,6 +8,9 @@ return {
   "petertriho/nvim-scrollbar",
   event = "BufReadPost",
   opts = {
+    providers = {
+      diagnostic = true,
+    },
     exclude = {
       filetypes = {
         "NvimTree",
