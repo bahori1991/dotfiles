@@ -38,6 +38,7 @@ return {
       { "<leader>m", group = "Markdown" },
       { "<leader>n", group = "Dismiss" },
       { "<leader>e", group = "NvimTree" },
+      { "<leader>w", group = "EditorWindow" },
     },
   },
   keys = {

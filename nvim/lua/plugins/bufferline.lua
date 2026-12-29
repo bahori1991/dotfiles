@@ -30,6 +30,15 @@ local function refresh_visible()
   vim.cmd.redrawtabline()
 end
 
+-- Visible tab buffers in tab-bar order (buffer number), used by zen-mode.lua
+function _G.TabBuffers()
+  local list = vim.tbl_filter(function(b)
+    return visible[b] == true
+  end, vim.api.nvim_list_bufs())
+  table.sort(list)
+  return list
+end
+
 -- Close the current buffer and show the prev listed one (else next one)
 local function close_current()
   local cur = vim.api.nvim_get_current_buf()
