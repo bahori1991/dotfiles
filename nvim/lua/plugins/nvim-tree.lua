@@ -90,6 +90,7 @@ return {
   },
   config = function(_, opts)
     require("nvim-tree").setup(opts)
+    require("config.zen-mode")
     -- run fn and return focus to the window that was active before it
     local function keep_focus(fn)
       local prev_win = vim.api.nvim_get_current_win()
@@ -137,6 +138,9 @@ return {
       group = vim.api.nvim_create_augroup("ExplorerOpenOnFile", { clear = true }),
       desc = "Open file explorer when a file is opened",
       callback = function(args)
+        if vim.g.zen_active then
+          return
+        end
         if vim.bo[args.buf].buftype ~= "" or vim.api.nvim_buf_get_name(args.buf) == "" then
           return
         end
