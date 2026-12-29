@@ -36,11 +36,11 @@ return {
           },
           git = {
             unstaged = "",
-            staged = "S",
+            staged = "✓",
             unmerged = "",
             renamed = "➜",
-            untracked = "U",
-            deleted = "",
+            untracked = "?",
+            deleted = "-",
             ignored = "◌",
           },
         },
@@ -49,12 +49,16 @@ return {
     diagnostics = {
       enable = true,
       show_on_dirs = true,
+      show_on_open_dirs = false,
       icons = {
         hint = "H",
         info = "I",
         warning = "W",
         error = "E",
       },
+    },
+    git = {
+      show_on_open_dirs = false,
     },
     view = {
       width = 40,
@@ -96,22 +100,20 @@ return {
     end
 
     -- scroll the explorer window from any window, without moving focus
-    local function scroll_tree(keys)
+    local function scroll_tree(lines)
       local api = require("nvim-tree.api")
       local win = api.tree.winid()
       if not win or not vim.api.nvim_win_is_valid(win) then
         return
       end
-      vim.api.nvim_win_call(win, function()
-        vim.cmd("normal! " .. vim.api.nvim_replace_termcodes(keys, true, false, true))
-      end)
+      require("neoscroll").scroll(lines, { move_cursor = false, duration = 100, winid = win })
     end
 
-    vim.keymap.set("n", "<M-j>", function()
-      scroll_tree("5<C-e>")
+    vim.keymap.set("n", "<M-d>", function()
+      scroll_tree(10)
     end, { desc = "Scroll nvim-tree down" })
-    vim.keymap.set("n", "<M-k>", function()
-      scroll_tree("5<C-y>")
+    vim.keymap.set("n", "<M-u>", function()
+      scroll_tree(-10)
     end, { desc = "Scroll nvim-tree up" })
 
     -- open the explorer whenever a file buffer is shown, unless it is already open
