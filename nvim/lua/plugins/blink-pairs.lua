@@ -20,7 +20,18 @@ return {
       wrap = {
         ["<C-b>"] = false,
       },
-      pairs = {},
+      pairs = {
+        ["<"] = {
+          {
+            "<",
+            ">",
+            languages = { "cs" },
+            when = function(ctx)
+              return not ctx:text_before_cursor(1):match("%s")
+            end,
+          },
+        },
+      },
     },
     highlights = {
       enabled = true,
