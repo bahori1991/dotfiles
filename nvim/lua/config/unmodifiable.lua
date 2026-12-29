@@ -10,6 +10,7 @@ local globs = {
   "**/dist/**",
   "**/pnpm-lock.yaml",
   "**/routeTree.gen.ts",
+  "**/Migrations/**",
 }
 
 -- compiled once at load time
