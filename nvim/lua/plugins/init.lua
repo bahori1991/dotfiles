@@ -9,6 +9,7 @@ return {
   { import = "plugins.nvim-surround" },
   { import = "plugins.conform" },
   { import = "plugins.telescope" },
+  { import = "plugins.todo-comments" },
   { import = "plugins.mason-lspconfig" },
   { import = "plugins.mason-tool-installer" },
   { import = "plugins.nvim-web-devicons" },
