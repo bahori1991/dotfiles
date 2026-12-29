@@ -25,17 +25,17 @@ vim.keymap.set("n", "<leader>nl", "<cmd>nohlsearch<bar>redraw!<cr>", {
 vim.keymap.set("n", "gUiw", "gUiwe", { noremap = true })
 
 -- split window vertically
-vim.keymap.set("n", "<leader>sV", "<cmd>vsplit<cr>", {
+vim.keymap.set("n", "<leader>wV", "<cmd>vsplit<cr>", {
   desc = "Split window vertically",
 })
 
 -- split window horizontally
-vim.keymap.set("n", "<leader>sH", "<cmd>split<cr>", {
+vim.keymap.set("n", "<leader>wH", "<cmd>split<cr>", {
   desc = "Split window horizontally",
 })
 
 -- move between windows
-vim.keymap.set("n", "<leader>sh", "<cmd>wincmd h<cr>", { desc = "Move to left window" })
-vim.keymap.set("n", "<leader>sj", "<cmd>wincmd j<cr>", { desc = "Move to below window" })
-vim.keymap.set("n", "<leader>sk", "<cmd>wincmd k<cr>", { desc = "Move to above window" })
-vim.keymap.set("n", "<leader>sl", "<cmd>wincmd l<cr>", { desc = "Move to right window" })
+vim.keymap.set("n", "<leader>wh", "<cmd>wincmd h<cr>", { desc = "Move to left window" })
+vim.keymap.set("n", "<leader>wj", "<cmd>wincmd j<cr>", { desc = "Move to below window" })
+vim.keymap.set("n", "<leader>wk", "<cmd>wincmd k<cr>", { desc = "Move to above window" })
+vim.keymap.set("n", "<leader>wl", "<cmd>wincmd l<cr>", { desc = "Move to right window" })
