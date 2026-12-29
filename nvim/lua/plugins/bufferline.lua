@@ -56,6 +56,16 @@ local function close_current()
   end
 end
 
+-- Close all other listed buffers that have not unsaved changes
+local function close_others()
+  local cur = vim.api.nvim_get_current_buf()
+  for _, b in ipairs(vim.api.nvim_list_bufs()) do
+    if b ~= cur and is_tab_buffer(b) and not vim.bo[b].modified then
+      vim.api.nvim_buf_delete(b, {})
+    end
+  end
+end
+
 return {
   "akinsho/bufferline.nvim",
   event = "VeryLazy",
@@ -113,7 +123,11 @@ return {
     { "<leader>tP", "<cmd>BufferLineMovePrev<cr>", desc = "Move buffer left (bufferline)" },
     { "<leader>tN", "<cmd>BufferLineMoveNext<cr>", desc = "Move buffer right (bufferline)" },
     { "<leader>tc", close_current, desc = "Close buffer (bufferline)" },
-    { "<leader>tq", "<cmd>BufferLineCloseOthers<cr>", desc = "Close all other buffers (bufferline)" },
+    {
+      "<leader>tq",
+      close_others,
+      desc = "Close all other saved buffers (bufferline)",
+    },
   },
   opts = {
     options = {
