@@ -40,7 +40,7 @@ return {
   config = function(_, opts)
     require("dropbar").setup(opts)
     local api = require("dropbar.api")
-    vim.keymap.set("n", "<leader>;", api.goto_context_start, {
+    vim.keymap.set("n", "<leader>c;", api.goto_context_start, {
       desc = "Go to start of current context (Dropbar)",
     })
   end,

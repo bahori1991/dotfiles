@@ -35,9 +35,9 @@ return {
       { "<leader>c", group = "Code Actions" },
       { "<leader>d", group = "Diagnostics" },
       { "<leader>f", group = "Telescope" },
-      { "<leader>j", group = "Code Split/Join" },
       { "<leader>m", group = "Markdown" },
       { "<leader>n", group = "Dismiss" },
+      { "<leader>e", group = "NvimTree" },
     },
   },
   keys = {
@@ -46,7 +46,7 @@ return {
       function()
         require("which-key").show({ global = false })
       end,
-      desc = "Buffer Local Keymaps (which-key)",
+      desc = "Keymaps (which-key)",
     },
   },
 }

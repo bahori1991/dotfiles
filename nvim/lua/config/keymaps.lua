@@ -24,12 +24,18 @@ vim.keymap.set("n", "<leader>nl", "<cmd>nohlsearch<bar>redraw!<cr>", {
 -- move to end of word after uppercased
 vim.keymap.set("n", "gUiw", "gUiwe", { noremap = true })
 
--- toggle file explorer whether
-vim.keymap.set("n", "<leader>e", function()
-  require("nvim-tree.api").tree.toggle({ focus = false, find_file = true })
-end, { desc = "Toggle File Explorer" })
+-- split window vertically
+vim.keymap.set("n", "<leader>sV", "<cmd>vsplit<cr>", {
+  desc = "Split window vertically",
+})
 
--- collapse all folders in the file tree
-vim.keymap.set("n", "<leader>w", function()
-  require("nvim-tree.api").tree.collapse_all()
-end, { desc = "Collapse all File Explorer folders" })
+-- split window horizontally
+vim.keymap.set("n", "<leader>sH", "<cmd>split<cr>", {
+  desc = "Split window horizontally",
+})
+
+-- move between windows
+vim.keymap.set("n", "<leader>sh", "<cmd>wincmd h<cr>", { desc = "Move to left window" })
+vim.keymap.set("n", "<leader>sj", "<cmd>wincmd j<cr>", { desc = "Move to below window" })
+vim.keymap.set("n", "<leader>sk", "<cmd>wincmd k<cr>", { desc = "Move to above window" })
+vim.keymap.set("n", "<leader>sl", "<cmd>wincmd l<cr>", { desc = "Move to right window" })

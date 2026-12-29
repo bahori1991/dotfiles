@@ -14,5 +14,4 @@ local function match_indent_above()
   vim.api.nvim_win_set_cursor(0, { row, math.max(col + #indent - #old_indent, 0) })
 end
 
-vim.keymap.set("n", "<leader>ii", match_indent_above, { desc = "Match indent of the line above" })
-vim.keymap.set("i", "<C-g>i", match_indent_above, { desc = "Match indent of the line above" })
+vim.keymap.set("n", "<leader>ci", match_indent_above, { desc = "Match indent of the line above" })

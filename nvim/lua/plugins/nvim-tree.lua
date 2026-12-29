@@ -110,11 +110,27 @@ return {
     end
 
     vim.keymap.set("n", "<M-d>", function()
-      scroll_tree(10)
+      scroll_tree(20)
     end, { desc = "Scroll nvim-tree down" })
     vim.keymap.set("n", "<M-u>", function()
-      scroll_tree(-10)
+      scroll_tree(-20)
     end, { desc = "Scroll nvim-tree up" })
+
+    -- toggle file explorer whether
+    vim.keymap.set("n", "<leader>et", function()
+      require("nvim-tree.api").tree.toggle({ focus = false, find_file = true })
+    end, { desc = "Toggle File Explorer" })
+
+    -- collapse all folders in the file tree
+    vim.keymap.set("n", "<leader>ec", function()
+      require("nvim-tree.api").tree.collapse_all()
+    end, { desc = "Collapse all File Explorer folders" })
+
+    -- expand all folders in the file tree
+    vim.keymap.set("n", "<leader>eo", function()
+      local api = require("nvim-tree.api")
+      api.tree.expand_all(api.tree.get_nodes())
+    end, { desc = "Expand all File Explorer folders" })
 
     -- open the explorer whenever a file buffer is shown, unless it is already open
     vim.api.nvim_create_autocmd("BufWinEnter", {
