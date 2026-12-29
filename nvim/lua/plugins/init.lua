@@ -21,6 +21,7 @@ return {
   { import = "plugins.dropbar" },
   { import = "plugins.lualine" },
   { import = "plugins.bufferline" },
+  { import = "plugins.nvim-scrollbar" },
   { import = "plugins.nvim-notify" },
   { import = "plugins.noice" },
   { import = "plugins.which-key" },
