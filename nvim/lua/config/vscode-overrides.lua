@@ -66,6 +66,8 @@ function M.build_group_overrides(c)
     LspFloatWinBorder = { fg = c.d_gray_130, bg = c.d_gray_20 },
     Pmenu = { fg = c.d_gray_160, bg = c.d_gray_20 },
     PmenuSel = { fg = c.d_gray_160, bg = c.d_blue_20 },
+    PmenuThumb = { fg = "NONE", bg = c.d_gray_70 },
+    PmenuSbar = { fg = "NONE", bg = c.d_black_10 },
 
     TelescopePromptNormal = { fg = c.d_gray_170, bg = c.d_black_10 },
     TelescopePromptBorder = { fg = c.d_blue_60, bg = c.d_black_10 },

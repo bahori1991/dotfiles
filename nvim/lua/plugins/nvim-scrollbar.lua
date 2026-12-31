@@ -10,6 +10,7 @@ return {
   opts = {
     providers = {
       diagnostic = true,
+      marks = false,
     },
     exclude = {
       filetypes = {
