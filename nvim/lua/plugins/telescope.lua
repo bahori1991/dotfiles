@@ -20,6 +20,10 @@ local BASE_IGNORE = {
   "/bin/",
   "^bin\\",
   "\\bin\\",
+  "^Migrations/",
+  "/Migrations/",
+  "^Migrations\\",
+  "\\Migrations\\",
 }
 
 return {
