@@ -35,6 +35,7 @@ return {
       { "<leader>c", group = "Code Actions" },
       { "<leader>d", group = "Diagnostics" },
       { "<leader>f", group = "Telescope" },
+      { "<leader>g", group = "Gitsigns" },
       { "<leader>m", group = "Markdown" },
       { "<leader>n", group = "Dismiss" },
       { "<leader>e", group = "NvimTree" },
